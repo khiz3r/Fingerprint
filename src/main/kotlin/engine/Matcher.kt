@@ -128,6 +128,18 @@ object Matcher {
         val capLength = minOf(bodyLen, BODY_CHECK_CAP_BYTES)
         val cappedBodyText = bodyBytes.subArray(0, capLength).toString()
 
+        // Fast pre-check: if the evidence rule has a required literal substring,
+        // verify it's present (case-insensitively) before ever invoking the regex
+        // engine. For large bodies (JS bundles etc.) this eliminates the regex
+        // overhead for the vast majority of non-matching technologies with a single
+        // String.contains() call, which is ~10-50x cheaper than Regex.find() on
+        // 200KB of text. The hint is conservative (see RulesetLoader.extractRequiredLiteral):
+        // it is only set when the literal is unconditionally required by the pattern,
+        // so a contains() miss here is a genuine non-match, not a false negative.
+        if (evidence.literalHint != null && !cappedBodyText.contains(evidence.literalHint, ignoreCase = true)) {
+            return null
+        }
+
         val found = evidence.pattern.find(cappedBodyText) ?: return null
 
         val raw = response.toByteArray()

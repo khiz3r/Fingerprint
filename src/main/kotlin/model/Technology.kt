@@ -27,7 +27,17 @@ data class Evidence(
     val type: EvidenceType,
     val name: String?,
     val pattern: Regex,
-    val weight: Double
+    val weight: Double,
+    // A literal substring that MUST appear (case-insensitively) in the text for
+    // `pattern` to ever match it -- e.g. "django" for a regex like
+    // `Django/(\d+\.\d+)`. Computed once at load time (see
+    // RulesetLoader.extractRequiredLiteral) so Matcher can cheaply reject the vast
+    // majority of non-matching BODY responses with a String.contains() before ever
+    // invoking the regex engine. Null when no such literal could be safely derived
+    // (e.g. the pattern contains top-level alternation) -- in that case Matcher
+    // always falls back to running the regex directly, so this is purely a
+    // performance hint and never changes matching behavior.
+    val literalHint: String? = null
 )
 
 data class Technology(

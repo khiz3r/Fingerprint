@@ -6708,6 +6708,126 @@
       "sources": [
         "unknown"
       ]
+    },
+    {
+      "id": "waitress",
+      "name": "Waitress",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Python"
+      ],
+      "website": "https://github.com/Pylons/waitress",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^waitress(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Python"
+      ],
+      "website": "https://fastapi.tiangolo.com",
+      "cpe": "cpe:2.3:a:tiangolo:fastapi:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "\"openapi\":\\s*\"3\\.\\d+\\.\\d+\".*\"title\":\\s*\"FastAPI\"",
+          "weight": 0.5
+        },
+        {
+          "type": "BODY",
+          "pattern": "\\{\"detail\":\\[\\{\"loc\":\\[",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "nestjs",
+      "name": "NestJS",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Node.js"
+      ],
+      "website": "https://nestjs.com",
+      "cpe": "cpe:2.3:a:nestjs:nest:*:*:*:*:*:node.js:*:*",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "\\{\"statusCode\":\\d+,\"message\":.*,\"error\":\"[^\"]+\"\\}",
+          "weight": 0.35
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "^Express$",
+          "weight": 0.2
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://react.dev",
+      "cpe": "cpe:2.3:a:facebook:react:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "data-reactroot|data-reactid",
+          "weight": 0.35
+        },
+        {
+          "type": "BODY",
+          "pattern": "<div id=\"root\">(?:</div>)?\\s*<script[^>]+static/js/",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "netlify",
+      "name": "Netlify",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.netlify.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "^Netlify$",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-nf-request-id",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
     }
   ]
 }

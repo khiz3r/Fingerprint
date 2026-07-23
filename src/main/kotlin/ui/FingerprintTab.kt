@@ -2,6 +2,8 @@ package ui
 
 import burp.api.montoya.MontoyaApi
 import engine.DetectionStore
+import engine.TechToggleStore
+import model.Technology
 import java.awt.BasicStroke
 import java.awt.BorderLayout
 import java.awt.Color
@@ -34,6 +36,8 @@ import javax.swing.tree.DefaultTreeModel
 class FingerprintTab(
     private val api: MontoyaApi,
     private val detectionStore: DetectionStore,
+    private val technologies: List<Technology>,
+    private val techToggleStore: TechToggleStore,
     private val onClearResults: () -> Unit
 ) {
 
@@ -138,10 +142,18 @@ class FingerprintTab(
             }
         }
 
-        // Left section: Clear + Filter host search field
+        val manageChecksButton = JButton("Manage checks")
+        manageChecksButton.toolTipText = "Enable/disable individual technology checks without editing technologies.json"
+        manageChecksButton.addActionListener {
+            val owner = SwingUtilities.getWindowAncestor(component)
+            ManageChecksDialog.show(owner, technologies, techToggleStore)
+        }
+
+        // Left section: Clear + Manage checks + Filter host search field
         val leftGroup = JPanel(FlowLayout(FlowLayout.LEFT, 4, 0))
         leftGroup.isOpaque = false
         leftGroup.add(clearButton)
+        leftGroup.add(manageChecksButton)
         leftGroup.add(JLabel("Filter hosts:"))
         leftGroup.add(filterField)
 

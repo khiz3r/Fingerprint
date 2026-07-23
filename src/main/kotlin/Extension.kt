@@ -10,6 +10,7 @@ import engine.DetectionStore
 import engine.Matcher
 import engine.RulesetLoader
 import engine.ScanFilter
+import engine.TechToggleStore
 import model.Technology
 import ui.FingerprintTab
 import java.util.concurrent.ExecutorService
@@ -24,6 +25,7 @@ class Extension : BurpExtension {
     private lateinit var technologies: List<Technology>
     private lateinit var technologiesById: Map<String, Technology>
     private lateinit var detectionStore: DetectionStore
+    private lateinit var techToggleStore: TechToggleStore
     private val dedupeCache = DedupeCache()
     private lateinit var executor: ExecutorService
 
@@ -45,6 +47,8 @@ class Extension : BurpExtension {
 
         detectionStore = DetectionStore(api)
         detectionStore.rehydrate(technologiesById)
+
+        techToggleStore = TechToggleStore(api)
 
         // SynchronousQueue + caller-runs-on-overflow: a bounded LinkedBlockingQueue looks
         // elastic (2-4 threads) but isn't — the JDK only grows past corePoolSize once the
@@ -74,7 +78,7 @@ class Extension : BurpExtension {
             }
         })
 
-        val tab = FingerprintTab(api, detectionStore) {
+        val tab = FingerprintTab(api, detectionStore, technologies, techToggleStore) {
             dedupeCache.clear()
         }
         api.userInterface().registerSuiteTab("Fingerprint", tab.component)
@@ -126,6 +130,10 @@ class Extension : BurpExtension {
 
         // Section 5/6: run every technology not yet CONFIRMED for this host.
         for (technology in technologies) {
+            // Checked first (cheapest -- a Set.contains() against an in-memory mirror,
+            // see TechToggleStore) so a user-disabled technology never even reaches the
+            // isConfirmed() lookup, let alone Matcher.match().
+            if (!techToggleStore.isEnabled(technology.id)) continue
             if (detectionStore.isConfirmed(host, technology.id)) continue
 
             // Matcher.match() already contains per-evidence-rule failures internally,
