@@ -1,1 +1,1 @@
-rootProject.name = "fingerprint-extension"
+rootProject.name = "fingerprint"

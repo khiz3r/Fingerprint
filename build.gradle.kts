@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "com.mlower.fingerprint"
-version = "1.0.0"
+version = "2.0.1"
 
 repositories {
     mavenCentral()
@@ -34,7 +34,7 @@ tasks.test {
 }
 
 tasks.named<ShadowJar>("shadowJar") {
-    archiveBaseName.set("fingerprint-extension")
+    archiveBaseName.set("fingerprint")
     archiveClassifier.set("")
     archiveVersion.set(project.version.toString())
     // Only gson needs to be merged in; montoya-api is compileOnly and never bundled.
