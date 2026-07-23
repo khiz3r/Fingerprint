@@ -1,0 +1,6713 @@
+{
+  "schemaVersion": 1,
+  "description": "Backend-focused technology fingerprint ruleset for passive Burp Suite analysis. Excludes CMS, JS libraries, analytics, marketing tags, and CDN/WAF (assumed covered elsewhere / out of scope). Categories: SERVER, LANGUAGE, FRAMEWORK, CLOUD_PLATFORM.",
+  "generatedFrom": [
+    "enthec/webappanalyzer (main branch) -- GPL-3.0, verify license before public redistribution",
+    "manual: SVR match-rules.tab salvage",
+    "manual: Kotlin/JVM microframework additions",
+    "manual: Go/Rust/Node.js raw-runtime language additions"
+  ],
+  "technologies": [
+    {
+      "id": "acquia-cloud-platform",
+      "name": "Acquia Cloud Platform",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.acquia.com/products/drupal-cloud/cloud-platform",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-AH-Environment",
+          "pattern": "^(next)?.*$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "agora",
+      "name": "Agora",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.agora.io",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Content-Security-Policy",
+          "pattern": "\\.agora\\.io",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "akamai-connected-cloud",
+      "name": "Akamai Connected Cloud",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.akamai.com/solutions/cloud-computing",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "^volt-adc$",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-volterra-location",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "alibaba-cloud-object-storage-service",
+      "name": "Alibaba Cloud Object Storage Service",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.alibabacloud.com/product/object-storage-service",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-oss-object-type",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-oss-request-id",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-oss-storage-class",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "amazon-ecs",
+      "name": "Amazon ECS",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://aws.amazon.com/ecs/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^ECS",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "amazon-web-services",
+      "name": "Amazon Web Services",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://aws.amazon.com/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-amz-delete-marker",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-amz-err-code",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-amz-err-message",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-amz-id-2",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-amz-req-time-micros",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-amz-request-id",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-amz-rid",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-amz-version-id",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "artifactory",
+      "name": "Artifactory",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Artifactory/([\\d.]+)",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Artifactory-Id",
+          "pattern": ".+",
+          "weight": 0.5
+        }
+      ],
+      "sources": [
+        "manual-svr-salvage",
+        "unknown"
+      ]
+    },
+    {
+      "id": "aruba-it",
+      "name": "Aruba.it",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.aruba.it",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-servername",
+          "pattern": "\\.aruba\\.it",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "atlassian-statuspage",
+      "name": "Atlassian Statuspage",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.atlassian.com/software/statuspage",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-StatusPage-Skip-Logging",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-StatusPage-Version",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "BODY",
+          "pattern": "<a[^>]*href=\"https?://(?:www\\.)?statuspage\\.io/powered-by[^>]+>",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "azure",
+      "name": "Azure",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://azure.microsoft.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "azure-regionname",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "azure-sitename",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "azure-slotname",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "azure-version",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "^Windows-Azure",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-ms-client-request-id",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-ms-correlation-request-id",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-ms-gateway-requestid",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "COOKIE",
+          "name": "ARRAffinity",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "TiPMix",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "bernet-cloud",
+      "name": "Bernet Cloud",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://bernet.cloud",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Bc-Powered-By",
+          "pattern": "bernet\\.cloud",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "betty-blocks",
+      "name": "Betty Blocks",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.bettyblocks.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "^Made with Betty Blocks$",
+          "note": "meta:description",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "bluehost",
+      "name": "Bluehost",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.bluehost.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "host-header",
+          "pattern": "c2hhcmVkLmJsdWVob3N0LmNvbQ==",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "brimble",
+      "name": "Brimble",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://brimble.io",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "^Brimble$",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-brimble-id",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "chabokan",
+      "name": "Chabokan",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://chabokan.net",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "ch-powered-by",
+          "pattern": "Chabokan\\s\\(chabokan\\.net\\)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "cloudflare-workers",
+      "name": "Cloudflare Workers",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://workers.cloudflare.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "^Cloudflare Workers$",
+          "note": "meta:runtime",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "cloudways",
+      "name": "Cloudways",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.cloudways.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "cache-provider",
+          "pattern": "CLOUDWAYS-CACHE-DE",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "dandomain",
+      "name": "DanDomain",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://dandomain.dk",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "^SmartWeb$",
+          "note": "meta:generator",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "deno-deploy",
+      "name": "Deno Deploy",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://deno.land/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "^deno/*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "deta",
+      "name": "Deta",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://deta.sh",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^Deta$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "elementor-cloud",
+      "name": "Elementor Cloud",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://elementor.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-powered-by",
+          "pattern": "Elementor Cloud",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "f5-distributed-cloud-services",
+      "name": "F5 Distributed Cloud Services",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.f5.com/products/distributed-cloud-services",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Volterra-Location",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "fing",
+      "name": "Fing",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://fing.ir",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "^Fing",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "fly-io",
+      "name": "Fly.io",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://fly.io",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "fly-request-id",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "^Fly/[\\w]+\\s\\(.*\\)$",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "via",
+          "pattern": "^.*\\sfly\\.io$",
+          "weight": 0.6
+        },
+        {
+          "type": "COOKIE",
+          "name": "_fly",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "flywheel",
+      "name": "Flywheel",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://getflywheel.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-fw-hash",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-fw-serve",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-fw-server",
+          "pattern": "^Flywheel(?:/([\\d.]+))?",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-fw-static",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-fw-type",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "github-pages",
+      "name": "GitHub Pages",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://pages.github.com/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^GitHub\\.com$",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-GitHub-Request-Id",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "guideit",
+      "name": "GuideIT",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://guideit.uk",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "platform",
+          "pattern": "^GuideIT$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "helhost",
+      "name": "Helhost",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.helhost.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-powered-by",
+          "pattern": "Helhost",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "heroku",
+      "name": "Heroku",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.heroku.com/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Via",
+          "pattern": "[\\d.-]+ vegur$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "hetzner",
+      "name": "Hetzner",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.hetzner.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "HeRay",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "Hetzner",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "hostinger",
+      "name": "Hostinger",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.hostinger.com",
+      "cpe": "cpe:2.3:a:hostinger:hostinger:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "platform",
+          "pattern": "hostinger",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "hypercloudhost",
+      "name": "Hypercloudhost",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://hypercloudhost.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "^hypercloudhost$",
+          "note": "meta:generator",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "kinsta",
+      "name": "Kinsta",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://kinsta.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-kinsta-cache",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "lagoon",
+      "name": "Lagoon",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://lagoon.sh/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-LAGOON",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-lagoon",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "liquid-web",
+      "name": "Liquid Web",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.liquidweb.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-lw-cache",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "mercurycloud",
+      "name": "Mercurycloud",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://mercurycloud.fr",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Host",
+          "pattern": "\\.mercurycloud\\.fr",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "MercuryCloud CDN v([\\d\\.]+)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "motherhost",
+      "name": "Motherhost",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.motherhost.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "platform",
+          "pattern": "^motherhost$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "nestify",
+      "name": "Nestify",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://nestify.io",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-nestify-cache",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "newspack-by-automattic",
+      "name": "Newspack by Automattic",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://newspack.pub/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "host-header",
+          "pattern": "Newspack",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "nexcess",
+      "name": "Nexcess",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.nexcess.net",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-hostname",
+          "pattern": "nxcli\\.net$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "niagahoster",
+      "name": "Niagahoster",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://niagahoster.co.id",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-powered-by",
+          "pattern": "Niagahoster",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "ovhcloud",
+      "name": "OVHcloud",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.ovhcloud.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-iplb-request-id",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "oxid-eshop-enterprise-edition",
+      "name": "OXID eShop Enterprise Edition",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://www.oxid-esales.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "<!--[^-]*OXID eShop Enterprise Edition, Version (\\d+)",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "pagely",
+      "name": "Pagely",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://pagely.com/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^Pagely",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "pantheon",
+      "name": "Pantheon",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://pantheon.io/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^Pantheon",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-pantheon-styx-hostname",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-styx-req-id",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "parmin-cloud",
+      "name": "Parmin Cloud",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://parmin.cloud",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-powered-by",
+          "pattern": "^ParminCloud$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "platform-sh",
+      "name": "Platform.sh",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://platform.sh",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-platform-cluster",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-platform-processor",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-platform-router",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-platform-server",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "platformos",
+      "name": "PlatformOS",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.platform-os.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-powered-by",
+          "pattern": "^platformOS$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "pressable",
+      "name": "Pressable",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://pressable.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "host-header",
+          "pattern": "^Pressable",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "pythonanywhere",
+      "name": "PythonAnywhere",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [
+        "Python"
+      ],
+      "website": "https://www.pythonanywhere.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^PythonAnywhere$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "railway",
+      "name": "Railway",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://railway.app",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^railway$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "render",
+      "name": "Render",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://render.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-render-origin-server",
+          "pattern": "Render",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "rosti",
+      "name": "Rosti",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://rosti.cz",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Rosti",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "seravo",
+      "name": "Seravo",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://seravo.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-powered-by",
+          "pattern": "^Seravo",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "siteground",
+      "name": "SiteGround",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.siteground.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "host-header",
+          "pattern": "192fc2e7e50945beb8231a492d6a8024|b7440e60b07ee7b8044761568fab26e8|624d5be7be38418a3e2a818cc8b7029b|6b7412fb82ca5edfd0917e3957f05d89",
+          "weight": 0.6
+        },
+        {
+          "type": "BODY",
+          "pattern": "Our system thinks you might be a robot!",
+          "weight": 0.3
+        },
+        {
+          "type": "BODY",
+          "pattern": "access is restricted due to a security rule",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "smilii",
+      "name": "Smilii",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://smilii.net",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Platform",
+          "pattern": "^Smilii$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "snowplow-analytics",
+      "name": "Snowplow Analytics",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://snowplowanalytics.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "_sp_id",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "sp",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "spryker",
+      "name": "Spryker",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.spryker.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "spryker",
+          "note": "meta:generator",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "starhost",
+      "name": "Starhost",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://starhost.verbosec.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Cache-Control",
+          "pattern": "Starhost",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Starhost",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "strattic",
+      "name": "Strattic",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://www.strattic.com/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-powered-by",
+          "pattern": "Strattic",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "tangled-network",
+      "name": "Tangled Network",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://tanglednetwork.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Hosting-Provider",
+          "pattern": "Tangled Network",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://vercel.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "^now|Vercel$",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-now-trace",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-vercel-cache",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-vercel-id",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "wp-engine",
+      "name": "WP Engine",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://wpengine.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Pass-Why",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "WP Engine",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-WPE-Loopback-Upstream-Addr",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "wpe-backend",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "wordpress-vip",
+      "name": "WordPress VIP",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://wpvip.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-powered-by",
+          "pattern": "^WordPress VIP|wpvip\\.com",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "wordpress-com",
+      "name": "WordPress.com",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://wordpress.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "host-header",
+          "pattern": "WordPress\\.com",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "zeabur",
+      "name": "Zeabur",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://zeabur.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Zeabur-Request-Id",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "wp-cloud",
+      "name": "wp.cloud",
+      "category": "CLOUD_PLATFORM",
+      "impliesLanguage": [],
+      "website": "https://wp.cloud/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "host-header",
+          "pattern": "wpcloud",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "actix-web",
+      "name": "Actix-web",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Rust"
+      ],
+      "website": "https://actix.rs",
+      "reliabilityNote": "Actix-web sets a Server: actix-web header by default (can be disabled by the app author via .server_header(false)), making it one of the few Rust web frameworks with a reliable default passive signal.",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "(?i)^actix-web",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "manual-language-addition"
+      ]
+    },
+    {
+      "id": "adobe-coldfusion",
+      "name": "Adobe ColdFusion",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://adobe.com/products/coldfusion-family.html",
+      "cpe": "cpe:2.3:a:adobe:coldfusion:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Cookie",
+          "pattern": "CFTOKEN=",
+          "weight": 0.6
+        },
+        {
+          "type": "COOKIE",
+          "name": "CFID|CFTOKEN|CFMAGIC|CFGLOBALS",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "BODY",
+          "pattern": "<!-- START headerTags\\.cfm",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "adonisjs",
+      "name": "AdonisJS",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Node.js"
+      ],
+      "website": "https://adonisjs.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "adonis-session",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "adonis-session-values",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "akka-http",
+      "name": "Akka HTTP",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://akka.io",
+      "cpe": "cpe:2.3:a:lightbend:akka_http:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "akka-http(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "amber",
+      "name": "Amber",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://amberframework.org",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "^Amber$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "apache-cocoon",
+      "name": "Apache Cocoon",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Java/JVM"
+      ],
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Cocoon-Version",
+          "pattern": "([\\d.]+)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "manual-svr-salvage",
+        "unknown"
+      ]
+    },
+    {
+      "id": "aseqbase",
+      "name": "Aseqbase",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://aseqbase.mimfa.net",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "^aseqbase$",
+          "note": "meta:framwork",
+          "weight": 0.3
+        },
+        {
+          "type": "BODY",
+          "pattern": "www\\.aseqbase\\.ir",
+          "note": "meta:product",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "banshee",
+      "name": "Banshee",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://www.banshee-php.org",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "Banshee PHP framework v([\\d\\.]+)",
+          "weight": 0.6
+        },
+        {
+          "type": "BODY",
+          "pattern": "Banshee PHP",
+          "note": "meta:generator",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "blade",
+      "name": "Blade",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Java/JVM"
+      ],
+      "website": "https://lets-blade.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "blade-([\\w.]+)?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "blitz-js",
+      "name": "Blitz.js",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://blitzjs.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "^Blitz\\.js?([0-9.]+)?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "bonfire",
+      "name": "Bonfire",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://cibonfire.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "bf_session",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "BODY",
+          "pattern": "Powered by <a[^>]+href=\"https?://(?:www\\.)?cibonfire\\.com[^>]*>Bonfire v([^<]+)",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "bubble",
+      "name": "Bubble",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Node.js"
+      ],
+      "website": "https://bubble.io",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-bubble-capacity-limit",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-bubble-capacity-used",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-bubble-perf",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "cakephp",
+      "name": "CakePHP",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://cakephp.org",
+      "cpe": "cpe:2.3:a:cakephp:cakephp:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "cakephp",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "BODY",
+          "pattern": "CakePHP",
+          "note": "meta:application-name",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "catberry-js",
+      "name": "Catberry.js",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Node.js"
+      ],
+      "website": "https://catberry.github.io/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "Catberry",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "chicago-boss",
+      "name": "Chicago Boss",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Erlang"
+      ],
+      "website": "http://chicagoboss.org/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "_boss_session",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "book_like_a_boss_session",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "codeigniter",
+      "name": "CodeIgniter",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://codeigniter.com",
+      "cpe": "cpe:2.3:a:codeigniter:codeigniter:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "ci_csrf_token",
+          "pattern": "^(.+)$",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "ci_session",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "exp_last_activity",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "exp_tracker",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "BODY",
+          "pattern": "<input[^>]+name=\"ci_csrf_token\"",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "dancer",
+      "name": "Dancer",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Perl"
+      ],
+      "website": "https://perldancer.org",
+      "cpe": "cpe:2.3:a:dancer:dancer:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Perl Dancer ([\\d.]+)",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "Perl Dancer ([\\d.]+)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "django",
+      "name": "Django",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Python"
+      ],
+      "website": "https://djangoproject.com",
+      "cpe": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "django_language",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "BODY",
+          "pattern": "(?:powered by <a[^>]+>Django ?([\\d.]+)?<\\/a>|<input[^>]*name=[\"']csrfmiddlewaretoken[\"'][^>]*>)",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "engintron",
+      "name": "Engintron",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://github.com/engintron/engintron",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Server-Powered-By",
+          "pattern": "^Engintron$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "express",
+      "name": "Express",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Node.js"
+      ],
+      "website": "https://expressjs.com",
+      "cpe": "cpe:2.3:a:expressjs:express:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "^Express(?:$|,)",
+          "weight": 0.6
+        },
+        {
+          "type": "COOKIE",
+          "name": "connect\\.sid",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "farcry",
+      "name": "FarCry",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://www.farcrycore.org",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "FARCRYDEVICETYPE",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "fat-free-framework",
+      "name": "Fat-Free Framework",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://fatfreeframework.com",
+      "cpe": "cpe:2.3:a:fatfreeframework:fat-free_framework:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "^Fat-Free Framework$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "flask",
+      "name": "Flask",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Python"
+      ],
+      "website": "https://github.com/pallets/flask/",
+      "cpe": "cpe:2.3:a:palletsprojects:flask:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Werkzeug/?([\\d\\.]+)?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "frappe",
+      "name": "Frappe",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Python"
+      ],
+      "website": "https://frappeframework.com",
+      "cpe": "cpe:2.3:a:frappe:frappe:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "^frappe$",
+          "note": "meta:generator",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "frontity",
+      "name": "Frontity",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://frontity.org",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "^Frontity",
+          "note": "meta:generator",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "google-pagespeed",
+      "name": "Google PageSpeed",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://developers.google.com/speed/pagespeed/mod",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Mod-Pagespeed",
+          "pattern": "([\\d.]+)",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Page-Speed",
+          "pattern": "(.+)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "hamechio",
+      "name": "Hamechio",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://hamech.io",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "hamech\\.io/",
+          "note": "meta:generator",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "heliumweb",
+      "name": "HeliumWeb",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://heliumweb.adrikikicp-development.ml",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "Adrikikicp Development",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "hono",
+      "name": "Hono",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://hono.dev",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "Hono",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "includable",
+      "name": "Includable",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://includable.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Includable-Version",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "java-servlet",
+      "name": "Java Servlet",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Java/JVM"
+      ],
+      "website": "https://www.oracle.com/technetwork/java/index-jsp-135475.html",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "Servlet(?:\\/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "javaserver-faces",
+      "name": "JavaServer Faces",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Java/JVM"
+      ],
+      "website": "https://javaserverfaces.java.net",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "JSF(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "javaserver-pages",
+      "name": "JavaServer Pages",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Java/JVM"
+      ],
+      "website": "https://www.oracle.com/technetwork/java/javaee/jsp/index.html",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "JSP(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "javalin",
+      "name": "Javalin",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Java/JVM",
+        "Kotlin"
+      ],
+      "website": "https://javalin.io",
+      "reliabilityNote": "Javalin runs on embedded Jetty and does not override the Server header by default. Detection relies on debug-mode stack traces leaking the io.javalin package name.",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "io\\.javalin",
+          "weight": 0.25
+        }
+      ],
+      "sources": [
+        "manual-kotlin-addition",
+        "unknown"
+      ]
+    },
+    {
+      "id": "kemal",
+      "name": "Kemal",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://kemalcr.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "Kemal",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "koa",
+      "name": "Koa",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Node.js"
+      ],
+      "website": "https://koajs.com",
+      "cpe": "cpe:2.3:a:koajs:koa:*:*:*:*:*:node.js:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "^koa$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "koala-framework",
+      "name": "Koala Framework",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://koala-framework.org",
+      "cpe": "cpe:2.3:a:koala-framework:koala_framework:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "<!--[^>]+This website is powered by Koala Web Framework CMS",
+          "weight": 0.35
+        },
+        {
+          "type": "BODY",
+          "pattern": "^Koala Web Framework CMS",
+          "note": "meta:generator",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "kohana",
+      "name": "Kohana",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://kohanaframework.org",
+      "cpe": "cpe:2.3:a:kohanaframework:kohana:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "Kohana Framework ([\\d.]+)",
+          "weight": 0.6
+        },
+        {
+          "type": "COOKIE",
+          "name": "kohanasession",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "ktor",
+      "name": "Ktor",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Kotlin"
+      ],
+      "website": "https://ktor.io",
+      "cpe": "cpe:2.3:a:jetbrains:ktor:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "^Ktor/debug$",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-engine",
+          "pattern": "^Ktor$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "laravel",
+      "name": "Laravel",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://laravel.com",
+      "cpe": "cpe:2.3:a:laravel:laravel:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "laravel_session",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "leptos",
+      "name": "Leptos",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Rust"
+      ],
+      "website": "https://leptos.dev",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "<!--hk=_.*",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "lift",
+      "name": "Lift",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Scala"
+      ],
+      "website": "https://liftweb.net",
+      "cpe": "cpe:2.3:a:liftweb:lift:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Lift-Version",
+          "pattern": "(.+)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "livewire",
+      "name": "Livewire",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://laravel-livewire.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "<[^>]{1,512}\\bwire:",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "luana",
+      "name": "Luana",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://luanaframework.github.io",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "^Luana\\sFramework\\s([\\d\\.]+)$",
+          "note": "meta:generator",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "masterking32-framework",
+      "name": "MasterkinG32 Framework",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://masterking32.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-Framework",
+          "pattern": "MasterkinG(?:)",
+          "weight": 0.6
+        },
+        {
+          "type": "BODY",
+          "pattern": "^MasterkinG(?:)",
+          "note": "meta:generator",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "mendix-restservices",
+      "name": "Mendix RestServices",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Java/JVM"
+      ],
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "RestServices(>|\":\\s*\")([\\d.]+)",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "manual-svr-salvage",
+        "unknown"
+      ]
+    },
+    {
+      "id": "meteor",
+      "name": "Meteor",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Node.js"
+      ],
+      "website": "https://www.meteor.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "<link[^>]+__meteor-css__",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "micronaut",
+      "name": "Micronaut",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Java/JVM",
+        "Kotlin"
+      ],
+      "website": "https://micronaut.io",
+      "reliabilityNote": "Micronaut does not set a distinctive default Server header. Detection relies on debug-mode stack traces leaking the io.micronaut package name, or exposed /health actuator-style endpoints if enabled.",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "io\\.micronaut",
+          "weight": 0.25
+        }
+      ],
+      "sources": [
+        "manual-kotlin-addition",
+        "unknown"
+      ]
+    },
+    {
+      "id": "microsoft-asp-net",
+      "name": "Microsoft ASP.NET",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        ".NET"
+      ],
+      "website": "https://www.asp.net",
+      "cpe": "cpe:2.3:a:microsoft:asp.net:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-AspNet-Version",
+          "pattern": "(.+)",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "^ASP\\.NET",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "set-cookie",
+          "pattern": "\\.AspNetCore",
+          "weight": 0.6
+        },
+        {
+          "type": "COOKIE",
+          "name": "ASPSESSION",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "ASP\\.NET_SessionId",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "\\.ASPXAUTH",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "BODY",
+          "pattern": "<input[^>]+name=\"__VIEWSTATE",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "mojolicious",
+      "name": "Mojolicious",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Perl"
+      ],
+      "website": "https://mojolicio.us",
+      "cpe": "cpe:2.3:a:mojolicious:mojolicious:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "^mojolicious",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-powered-by",
+          "pattern": "mojolicious",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "mono",
+      "name": "Mono",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://mono-project.com",
+      "cpe": "cpe:2.3:a:mono:mono:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "Mono",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "neos-flow",
+      "name": "Neos Flow",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://flow.neos.io",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Flow-Powered",
+          "pattern": "Flow/?(.+)?$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "nette-framework",
+      "name": "Nette Framework",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://nette.org",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "^Nette Framework",
+          "weight": 0.6
+        },
+        {
+          "type": "COOKIE",
+          "name": "nette-browser",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "BODY",
+          "pattern": "<input[^>]+data-nette-rules",
+          "weight": 0.35
+        },
+        {
+          "type": "BODY",
+          "pattern": "<div[^>]+id=\"snippet-",
+          "weight": 0.35
+        },
+        {
+          "type": "BODY",
+          "pattern": "<input[^>]+id=\"frm-",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "next-js",
+      "name": "Next.js",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://nextjs.org",
+      "cpe": "cpe:2.3:a:vercel:next.js:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-powered-by",
+          "pattern": "^Next\\.js ?([0-9.]+)?",
+          "weight": 0.6
+        },
+        {
+          "type": "COOKIE",
+          "name": "NEXT_LOCALE",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "nordcraft",
+      "name": "Nordcraft",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://nordcraft.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "^Nordcraft$",
+          "weight": 0.6
+        },
+        {
+          "type": "BODY",
+          "pattern": "^Nordcraft$",
+          "note": "meta:application-name",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "nuxt-js",
+      "name": "Nuxt.js",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://nuxt.com",
+      "cpe": "cpe:2.3:a:nuxt:nuxt:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "<div [^>]*id=\"__nuxt\"",
+          "weight": 0.35
+        },
+        {
+          "type": "BODY",
+          "pattern": "<script [^>]*>window\\.__NUXT__",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "oat",
+      "name": "Oat++",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://oatpp.io",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^oatpp/?([\\d.]+)?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "openssl",
+      "name": "OpenSSL",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://openssl.org",
+      "cpe": "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "OpenSSL(?:/([\\d.]+[a-z]?))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "openswoole",
+      "name": "OpenSwoole",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://openswoole.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "OpenSwoole(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "phoenix",
+      "name": "Phoenix",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Node.js"
+      ],
+      "website": "https://github.com/Sazito/phoenix/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "^phoenix",
+          "note": "meta:generator",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "play",
+      "name": "Play",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Scala"
+      ],
+      "website": "https://www.playframework.com",
+      "cpe": "cpe:2.3:a:playframework:play_framework:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "PLAY_SESSION",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "quarkus",
+      "name": "Quarkus",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Java/JVM",
+        "Kotlin"
+      ],
+      "website": "https://quarkus.io",
+      "reliabilityNote": "Quarkus does not set a distinctive default Server header. Its dev-mode error page (only present outside production) is visually and textually distinctive; production apps rely on stack-trace leakage of the io.quarkus package name.",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "io\\.quarkus",
+          "weight": 0.25
+        },
+        {
+          "type": "BODY",
+          "pattern": "Quarkus REST",
+          "weight": 0.2
+        }
+      ],
+      "sources": [
+        "manual-kotlin-addition",
+        "unknown"
+      ]
+    },
+    {
+      "id": "reflex",
+      "name": "Reflex",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://reflex.dev",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "^Reflex$",
+          "note": "meta:application-name",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "revel",
+      "name": "Revel",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Go"
+      ],
+      "website": "https://revel.github.io",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "REVEL_FLASH",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "REVEL_SESSION",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "ruby-on-rails",
+      "name": "Ruby on Rails",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Ruby"
+      ],
+      "website": "https://rubyonrails.org",
+      "cpe": "cpe:2.3:a:rubyonrails:rails:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "mod_(?:rails|rack)",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "mod_(?:rails|rack)",
+          "weight": 0.6
+        },
+        {
+          "type": "COOKIE",
+          "name": "_session_id",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "BODY",
+          "pattern": "^authenticity_token$",
+          "note": "meta:csrf-param",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "sails-js",
+      "name": "Sails.js",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://sailsjs.org",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "^Sails(?:$|[^a-z0-9])",
+          "weight": 0.6
+        },
+        {
+          "type": "COOKIE",
+          "name": "sails\\.sid",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "sapper",
+      "name": "Sapper",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Node.js"
+      ],
+      "website": "https://sapper.svelte.dev",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "<script[^>]*>__SAPPER__",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "shelf",
+      "name": "Shelf",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://pub.dev/packages/shelf",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "dart:io with Shelf",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-powered-by",
+          "pattern": "Dart with package:shelf",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "shiny",
+      "name": "Shiny",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://shiny.posit.co",
+      "cpe": "cpe:2.3:a:rstudio:shiny_server:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-powered-by",
+          "pattern": "^Shiny Server$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "snap",
+      "name": "Snap",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://snapframework.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Snap/([.\\d]+)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "spring",
+      "name": "Spring",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Java/JVM"
+      ],
+      "website": "https://spring.io",
+      "cpe": "cpe:2.3:a:vmware:spring_framework:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Application-Context",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "streamlit",
+      "name": "Streamlit",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://streamlit.io",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "_streamlit_csrf",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "_streamlit_xsrf",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "streamlit_session",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "symfony",
+      "name": "Symfony",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://symfony.com",
+      "cpe": "cpe:2.3:a:sensiolabs:symfony:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "sf_redirect",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "thinkphp",
+      "name": "ThinkPHP",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://www.thinkphp.cn",
+      "cpe": "cpe:2.3:a:thinkphp:thinkphp:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "ThinkPHP",
+          "weight": 0.6
+        },
+        {
+          "type": "COOKIE",
+          "name": "thinkphp_show_page_trace",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "twistphp",
+      "name": "TwistPHP",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://twistphp.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "TwistPHP",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "vert-x",
+      "name": "Vert.x",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "JVM",
+        "Java/JVM",
+        "Kotlin"
+      ],
+      "website": "https://vertx.io",
+      "reliabilityNote": "Vert.x-Web does not set a distinctive default Server header. Detection relies on debug-mode stack traces leaking the io.vertx package name.",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "io\\.vertx",
+          "weight": 0.25
+        }
+      ],
+      "sources": [
+        "manual-kotlin-addition",
+        "unknown"
+      ]
+    },
+    {
+      "id": "web2py",
+      "name": "Web2py",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Python"
+      ],
+      "website": "https://web2py.com",
+      "cpe": "cpe:2.3:a:web2py:web2py:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "web2py",
+          "weight": 0.6
+        },
+        {
+          "type": "BODY",
+          "pattern": "^Web2py",
+          "note": "meta:generator",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "xeora",
+      "name": "Xeora",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://www.xeora.org",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "XeoraEngine",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "XeoraCube",
+          "weight": 0.6
+        },
+        {
+          "type": "BODY",
+          "pattern": "<input type=\"hidden\" name=\"_sys_bind_\\d+\" id=\"_sys_bind_\\d+\" />",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "yii",
+      "name": "Yii",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://www.yiiframework.com",
+      "cpe": "cpe:2.3:a:yiiframework:yii:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "YII_CSRF_TOKEN",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "BODY",
+          "pattern": "Powered by <a href=\"http://www\\.yiiframework\\.com/\" rel=\"external\">Yii Framework</a>",
+          "weight": 0.35
+        },
+        {
+          "type": "BODY",
+          "pattern": "<input type=\"hidden\" value=\"[a-zA-Z0-9]{40}\" name=\"YII_CSRF_TOKEN\" \\/>",
+          "weight": 0.35
+        },
+        {
+          "type": "BODY",
+          "pattern": "<!\\[CDATA\\[YII-BLOCK-(?:HEAD|BODY-BEGIN|BODY-END)\\]",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "zk",
+      "name": "ZK",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Java/JVM"
+      ],
+      "website": "https://zkoss.org",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "<!-- ZK [.\\d\\s]+-->",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "actionhero-js",
+      "name": "actionhero.js",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Node.js"
+      ],
+      "website": "https://www.actionherojs.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "actionhero API",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "http4k",
+      "name": "http4k",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "JVM",
+        "Kotlin"
+      ],
+      "website": "https://www.http4k.org",
+      "reliabilityNote": "http4k is a toolkit, not a server -- it runs on whatever backend (Jetty/Netty/Undertow/SunHttp) is configured, so it does not set a distinctive Server header itself. Detection relies on debug-mode stack traces or generated OpenAPI docs leaking the org.http4k package name.",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "org\\.http4k",
+          "weight": 0.25
+        }
+      ],
+      "sources": [
+        "manual-kotlin-addition",
+        "unknown"
+      ]
+    },
+    {
+      "id": "mod-auth-pam",
+      "name": "mod_auth_pam",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://pam.sourceforge.net/mod_auth_pam",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "mod_auth_pam(?:/([\\d\\.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "mod-dav",
+      "name": "mod_dav",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://webdav.org/mod_dav",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "\\b(?:mod_)?DAV\\b(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "mod-fastcgi",
+      "name": "mod_fastcgi",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://www.fastcgi.com/mod_fastcgi/docs/mod_fastcgi.html",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "mod_fastcgi(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "mod-jk",
+      "name": "mod_jk",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://tomcat.apache.org/tomcat-3.3-doc/mod_jk-howto.html",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "mod_jk(?:/([\\d\\.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "mod-perl",
+      "name": "mod_perl",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Perl"
+      ],
+      "website": "https://perl.apache.org",
+      "cpe": "cpe:2.3:a:apache:mod_perl:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "mod_perl(?:/([\\d\\.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "mod-python",
+      "name": "mod_python",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Python"
+      ],
+      "website": "https://www.modpython.org",
+      "cpe": "cpe:2.3:a:apache:mod_python:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "mod_python(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "mod-rack",
+      "name": "mod_rack",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://phusionpassenger.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "mod_rack(?:/([\\d.]+))?",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "mod_rack(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "mod-rails",
+      "name": "mod_rails",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://phusionpassenger.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "mod_rails(?:/([\\d.]+))?",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "mod_rails(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "mod-ssl",
+      "name": "mod_ssl",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [],
+      "website": "https://modssl.org",
+      "cpe": "cpe:2.3:a:modssl:mod_ssl:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "mod_ssl(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "mod-wsgi",
+      "name": "mod_wsgi",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Python"
+      ],
+      "website": "https://code.google.com/p/modwsgi",
+      "cpe": "cpe:2.3:a:modwsgi:mod_wsgi:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "mod_wsgi(?:/([\\d.]+))?",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "mod_wsgi(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "pinoox",
+      "name": "pinoox",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://pinoox.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "pinoox_session",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "total-js",
+      "name": "total.js",
+      "category": "FRAMEWORK",
+      "impliesLanguage": [
+        "Node.js"
+      ],
+      "website": "https://totaljs.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "^total\\.js",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "asciidoc",
+      "name": "AsciiDoc",
+      "category": "LANGUAGE",
+      "impliesLanguage": [],
+      "website": "https://www.methods.co.nz/asciidoc",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "^AsciiDoc ([\\d.]+)",
+          "note": "meta:generator",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "category": "LANGUAGE",
+      "impliesLanguage": [],
+      "website": "https://www.open-std.org/jtc1/sc22/wg14/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "^C$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "cfml",
+      "name": "CFML",
+      "category": "LANGUAGE",
+      "impliesLanguage": [],
+      "website": "https://adobe.com/products/coldfusion-family.html",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "CFID",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "dart",
+      "name": "Dart",
+      "category": "LANGUAGE",
+      "impliesLanguage": [],
+      "website": "https://dart.dev",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "DARTSESSID",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "dragon",
+      "name": "Dragon",
+      "category": "LANGUAGE",
+      "impliesLanguage": [],
+      "website": "https://dragon-lang.org",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "Dragon Native ([\\d.]+)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "erlang",
+      "name": "Erlang",
+      "category": "LANGUAGE",
+      "impliesLanguage": [],
+      "website": "https://www.erlang.org",
+      "cpe": "cpe:2.3:a:erlang:erlang\\/otp:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Erlang(?: OTP/([\\d.ABR-]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "genexus",
+      "name": "GeneXus",
+      "category": "LANGUAGE",
+      "impliesLanguage": [],
+      "website": "https://www.genexus.com/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "<link[^>]+?id=\"gxtheme_css_reference\"",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "go-net-http",
+      "name": "Go (net/http)",
+      "category": "LANGUAGE",
+      "impliesLanguage": [
+        "Go"
+      ],
+      "website": "https://pkg.go.dev/net/http",
+      "reliabilityNote": "Go's standard-library net/http package does not set a Server header by default. This signature relies on the exact, hardcoded default 404 response body text used by http.NotFound()/http.NotFoundHandler() in the Go standard library. It only fires when the app hasn't overridden the default not-found handler -- many Go web frameworks (Gin, Echo, Fiber, chi) replace it, so this specifically detects bare/lightly-wrapped net/http usage, not Go generally.",
+      "evidence": [
+        {
+          "type": "ERROR_PAGE",
+          "pattern": "^404 page not found\\n?$",
+          "weight": 0.5
+        }
+      ],
+      "sources": [
+        "manual-language-addition"
+      ]
+    },
+    {
+      "id": "graphql",
+      "name": "GraphQL",
+      "category": "LANGUAGE",
+      "impliesLanguage": [],
+      "website": "https://graphql.org",
+      "cpe": "cpe:2.3:a:graphql:graphql:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "graphqlMethod",
+          "note": "meta:store-config",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "category": "LANGUAGE",
+      "impliesLanguage": [],
+      "website": "https://java.com",
+      "cpe": "cpe:2.3:a:oracle:jre:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "JSESSIONID",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "kphp",
+      "name": "KPHP",
+      "category": "LANGUAGE",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://vkcom.github.io/kphp",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-powered-by",
+          "pattern": "^KPHP/([\\d\\.]+)$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "lua",
+      "name": "Lua",
+      "category": "LANGUAGE",
+      "impliesLanguage": [],
+      "website": "https://www.lua.org",
+      "cpe": "cpe:2.3:a:lua:lua:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "\\bLua(?: ([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "node-js-raw-runtime",
+      "name": "Node.js (raw runtime)",
+      "category": "LANGUAGE",
+      "impliesLanguage": [
+        "Node.js"
+      ],
+      "website": "https://nodejs.org",
+      "reliabilityNote": "Node's raw http module sets no distinctive default headers. This is a low-confidence fallback that only fires when an unhandled exception leaks a Node-style stack trace (containing a node_modules path segment) into the response body -- i.e. debug/non-production error pages. For anything running a named framework (Express, Fastify, Koa, NestJS, Next.js), prefer that framework's own signature, which already implies Node.js with higher confidence.",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "at .*\\(.*node_modules[/\\\\]",
+          "weight": 0.2
+        }
+      ],
+      "sources": [
+        "manual-language-addition"
+      ]
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "category": "LANGUAGE",
+      "impliesLanguage": [],
+      "website": "https://php.net",
+      "cpe": "cpe:2.3:a:php:php:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "php/?([\\d.]+)?",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "^php/?([\\d.]+)?",
+          "weight": 0.6
+        },
+        {
+          "type": "COOKIE",
+          "name": "PHPSESSID",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "perl",
+      "name": "Perl",
+      "category": "LANGUAGE",
+      "impliesLanguage": [],
+      "website": "https://perl.org",
+      "cpe": "cpe:2.3:a:perl:perl:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "\\bPerl\\b(?: ?/?v?([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "LANGUAGE",
+      "impliesLanguage": [],
+      "website": "https://python.org",
+      "cpe": "cpe:2.3:a:python:python:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "(?:^|\\s)Python(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "category": "LANGUAGE",
+      "impliesLanguage": [],
+      "website": "https://ruby-lang.org",
+      "cpe": "cpe:2.3:a:ruby-lang:ruby:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "(?:Mongrel|Ruby(?:/([\\d\\.]+))?)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "webassembly",
+      "name": "WebAssembly",
+      "category": "LANGUAGE",
+      "impliesLanguage": [],
+      "website": "https://webassembly.org/",
+      "cpe": "cpe:2.3:a:webassembly:webassembly:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Content-Type",
+          "pattern": "application/wasm",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "xslt",
+      "name": "XSLT",
+      "category": "LANGUAGE",
+      "impliesLanguage": [],
+      "website": "https://www.w3.org/TR/xslt-10",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "<xsl[^>]* version=\"(.+)\"",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "bun",
+      "name": "bun",
+      "category": "LANGUAGE",
+      "impliesLanguage": [],
+      "website": "https://bun.sh",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "Bun",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "360vision-cctv-web-server",
+      "name": "360vision CCTV Web Server",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "IWeb/([\\d.]+)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "manual-svr-salvage",
+        "unknown"
+      ]
+    },
+    {
+      "id": "aol-web-server",
+      "name": "AOL web Server",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "AOLserver/([\\d.]+)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "manual-svr-salvage",
+        "unknown"
+      ]
+    },
+    {
+      "id": "aolserver",
+      "name": "AOLserver",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://aolserver.com",
+      "cpe": "cpe:2.3:a:aol:aolserver:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "AOLserver/?([\\d.]+)?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "amazon-alb",
+      "name": "Amazon ALB",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://aws.amazon.com/elasticloadbalancing/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "AWSALB",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "AWSALBCORS",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "amazon-ec2",
+      "name": "Amazon EC2",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://aws.amazon.com/ec2/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "\\(Amazon\\)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "amazon-elb",
+      "name": "Amazon ELB",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://aws.amazon.com/elasticloadbalancing/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "awselb",
+          "weight": 0.6
+        },
+        {
+          "type": "COOKIE",
+          "name": "AWSELB",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "angie",
+      "name": "Angie",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Perl"
+      ],
+      "website": "https://angie.software/en/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "^Angie(?:/([\\d\\.]+))?$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "apache-apisix",
+      "name": "Apache APISIX",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://apisix.apache.org",
+      "cpe": "cpe:2.3:a:apache:apisix:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-APISIX-Upstream-Status",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "^APISIX(?:/([\\d\\.]+))?$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "apache-http-server",
+      "name": "Apache HTTP Server",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://httpd.apache.org/",
+      "cpe": "cpe:2.3:a:apache:http_server:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "(?:Apache(?:$|/([\\d.]+)|[^/-])|(?:^|\\b)HTTPD)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "apache-tomcat",
+      "name": "Apache Tomcat",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Java/JVM"
+      ],
+      "website": "https://tomcat.apache.org",
+      "cpe": "cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^Apache-Coyote",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "\\bTomcat\\b(?:-([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "apache-traffic-server",
+      "name": "Apache Traffic Server",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://trafficserver.apache.org/",
+      "cpe": "cpe:2.3:a:apache:traffic_server:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "ATS/?([\\d.]+)?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "application-request-routing",
+      "name": "Application Request Routing",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://www.iis.net/downloads/microsoft/application-request-routing",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "^ARR/([\\d\\.]+)$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "artifactory-web-server",
+      "name": "Artifactory Web Server",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://jfrog.com/open-source/#os-arti",
+      "cpe": "cpe:2.3:a:jfrog:artifactory:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Artifactory(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "azure-front-door",
+      "name": "Azure Front Door",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://docs.microsoft.com/en-us/azure/frontdoor/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Azure-Ref",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "COOKIE",
+          "name": "ASLBSA",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "ASLBSACORS",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Azure-Ref",
+          "pattern": ".+?",
+          "weight": 0.55
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "boa-web-server",
+      "name": "BOA Web Server",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "(?i)Boa/(\\d+[\\d.rc]+)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "manual-svr-salvage",
+        "unknown"
+      ]
+    },
+    {
+      "id": "cactivecloud",
+      "name": "CactiveCloud",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://cactivecloud.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "^Cactive$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "caddy",
+      "name": "Caddy",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Go"
+      ],
+      "website": "https://caddyserver.com",
+      "cpe": "cpe:2.3:a:caddyserver:caddy:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Caddy",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "centminmod",
+      "name": "Centminmod",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://centminmod.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "centminmod",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "cherokee",
+      "name": "Cherokee",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://www.cherokee-project.com",
+      "cpe": "cpe:2.3:a:cherokee-project:cherokee:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^Cherokee(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "cherokee-web-server",
+      "name": "Cherokee Web Server",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Cherokee/(\\d+[\\d.b]+)(\\s+\\([a-zA-Z]+\\))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "manual-svr-salvage",
+        "unknown"
+      ]
+    },
+    {
+      "id": "cherrypy",
+      "name": "CherryPy",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://cherrypy.org/",
+      "cpe": "cpe:2.3:a:cherrypy:cherrypy:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "CherryPy(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "couchdb",
+      "name": "CouchDB",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://couchdb.apache.org",
+      "cpe": "cpe:2.3:a:apache:couchdb:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "CouchDB/([\\d.]+)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "cowboy",
+      "name": "Cowboy",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Erlang"
+      ],
+      "website": "https://github.com/ninenines/cowboy",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^Cowboy$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "daphne",
+      "name": "Daphne",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Python"
+      ],
+      "website": "https://github.com/django/daphne",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Daphne",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "elog-http",
+      "name": "ELOG HTTP",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://midas.psi.ch/elog",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "ELOG HTTP ?([\\d.-]+)?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "ezproxy",
+      "name": "EZproxy",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://www.oclc.org/en/ezproxy.html",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "^EZproxy$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "embedthis-appweb",
+      "name": "EmbedThis Appweb",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://embedthis.com/appweb",
+      "cpe": "cpe:2.3:a:embedthis:appweb:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Mbedthis-Appweb(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "endurance-page-cache",
+      "name": "Endurance Page Cache",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://github.com/bluehost/endurance-page-cache",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-endurance-cache-level",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "envoy",
+      "name": "Envoy",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://www.envoyproxy.io/",
+      "cpe": "cpe:2.3:a:envoyproxy:envoy:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^envoy$",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-envoy-upstream-service-time",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "envoy",
+          "weight": 0.55
+        },
+        {
+          "type": "HEADER",
+          "name": "x-envoy-upstream-service-time",
+          "pattern": ".+",
+          "weight": 0.55
+        },
+        {
+          "type": "HEADER",
+          "name": "x-envoy-downstream-service-cluster",
+          "pattern": ".+",
+          "weight": 0.55
+        },
+        {
+          "type": "HEADER",
+          "name": "x-envoy-downstream-service-node",
+          "pattern": ".+",
+          "weight": 0.55
+        },
+        {
+          "type": "HEADER",
+          "name": "x-envoy-external-address",
+          "pattern": ".+",
+          "weight": 0.55
+        },
+        {
+          "type": "HEADER",
+          "name": "x-envoy-force-trace",
+          "pattern": ".+",
+          "weight": 0.55
+        },
+        {
+          "type": "HEADER",
+          "name": "x-envoy-internal",
+          "pattern": ".+",
+          "weight": 0.55
+        },
+        {
+          "type": "HEADER",
+          "name": "x-envoy-original-dst-host",
+          "pattern": ".+",
+          "weight": 0.55
+        },
+        {
+          "type": "HEADER",
+          "name": "x-envoy-original-path",
+          "pattern": ".+",
+          "weight": 0.55
+        },
+        {
+          "type": "HEADER",
+          "name": "x-envoy-local-overloaded",
+          "pattern": ".+",
+          "weight": 0.55
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "f5-bigip",
+      "name": "F5 BigIP",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://www.f5.com/products/big-ip-services",
+      "cpe": "cpe:2.3:a:f5:big-ip:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "^big-?ip$",
+          "weight": 0.6
+        },
+        {
+          "type": "COOKIE",
+          "name": "F5_HT_shrinked",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "F5_ST",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "F5_fullWT",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "LastMRH_Session",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "MRHSHint",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "MRHSequence",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "MRHSession",
+          "pattern": ".*",
+          "weight": 0.4
+        },
+        {
+          "type": "COOKIE",
+          "name": "TIN",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "ferron",
+      "name": "Ferron",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://ferron.sh",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^Ferron$",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Ferron-Cache",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "glassfish",
+      "name": "GlassFish",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Java/JVM"
+      ],
+      "website": "https://glassfish.java.net",
+      "cpe": "cpe:2.3:a:oracle:glassfish_server:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "GlassFish(?: Server)?(?: Open Source Edition)?(?: ?/?([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "goahead",
+      "name": "GoAhead",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://embedthis.com/products/goahead/index.html",
+      "cpe": "cpe:2.3:a:embedthis:goahead:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "GoAhead",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "google-cloud-load-balancing",
+      "name": "Google Cloud Load Balancing",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://cloud.google.com/load-balancing",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "^Google Frontend$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "google-web-server",
+      "name": "Google Web Server",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://en.wikipedia.org/wiki/Google_Web_Server",
+      "cpe": "cpe:2.3:a:google:web_server:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "gws",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "h2o",
+      "name": "H2O",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://github.com/h2o/h2o",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^h2o(?:/)?([\\d\\.]+)?",
+          "weight": 0.6
+        },
+        {
+          "type": "COOKIE",
+          "name": "h2o_casper",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "hcl-domino",
+      "name": "HCL Domino",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Java/JVM"
+      ],
+      "website": "https://www.hcltechsw.com/domino",
+      "cpe": "cpe:2.3:a:ibm:lotus_domino:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^Lotus-Domino$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "hhvm",
+      "name": "HHVM",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://hhvm.com",
+      "cpe": "cpe:2.3:a:facebook:hhvm:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "HHVM/?([\\d.]+)?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "hp-compact-server",
+      "name": "HP Compact Server",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://hp.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "HP_Compact_Server(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "hp-ilo",
+      "name": "HP iLO",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://hp.com",
+      "cpe": "cpe:2.3:h:hp:integrated_lights-out:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "HP-iLO-Server(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "hiawatha",
+      "name": "Hiawatha",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://gitlab.com/hsleisink/hiawatha",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Hiawatha v([\\d.]+)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "hydra-shield",
+      "name": "Hydra-Shield",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://hydra-shield.fr",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "^Hydra-Shield\\sV([\\d\\.]+)$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "hypercorn",
+      "name": "Hypercorn",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Python"
+      ],
+      "website": "https://pgjones.gitlab.io/hypercorn/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "hypercorn",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "ibm-datapower",
+      "name": "IBM DataPower",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://www.ibm.com/products/datapower-gateway",
+      "cpe": "cpe:2.3:a:ibm:datapower_gateway:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Backside-Transport",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Global-Transaction-ID",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "ibm-http-server",
+      "name": "IBM HTTP Server",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://ibm.com/software/webservers/httpservers",
+      "cpe": "cpe:2.3:a:ibm:http_server:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "IBM_HTTP_Server(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "iis",
+      "name": "IIS",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://www.iis.net",
+      "cpe": "cpe:2.3:a:microsoft:internet_information_services:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^(?:Microsoft-)?IIS(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "indy",
+      "name": "Indy",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://indyproject.org",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Indy(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "intel-active-management-technology",
+      "name": "Intel Active Management Technology",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://intel.com",
+      "cpe": "cpe:2.3:a:intel:active_management_technology:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Intel\\(R\\) Active Management Technology(?: ([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "jboss-application-server",
+      "name": "JBoss Application Server",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://jboss.org/jbossas.html",
+      "cpe": "cpe:2.3:a:redhat:jboss_application_server:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "JBoss(?:-([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "jboss-enterprise-application-platform",
+      "name": "JBoss Enterprise Application Platform",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Java/JVM"
+      ],
+      "website": "https://developers.redhat.com/products/eap/overview/",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "JBoss-EAP/([\\d.]+)",
+          "weight": 0.6
+        },
+        {
+          "type": "BODY",
+          "pattern": "JBoss-EAP/([\\d.]+)",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "manual-svr-salvage",
+        "unknown"
+      ]
+    },
+    {
+      "id": "jboss-web",
+      "name": "JBoss Web",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://jboss.org/jbossweb",
+      "cpe": "cpe:2.3:a:redhat:jbossweb:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "JBossWeb(?:-([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "jetty",
+      "name": "Jetty",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Java/JVM"
+      ],
+      "website": "https://www.eclipse.org/jetty",
+      "cpe": "cpe:2.3:a:eclipse:jetty:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Jetty(?:\\(([\\d\\.]*\\d+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "kangle",
+      "name": "Kangle",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://kangle.org",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "server",
+          "pattern": "^kangle(?:/([\\d\\.]+))?",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-cache",
+          "pattern": "^MISS from (?:[\\w& ]+ )?kangle\\b",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "kestrel",
+      "name": "Kestrel",
+      "category": "SERVER",
+      "impliesLanguage": [
+        ".NET"
+      ],
+      "website": "https://docs.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^Kestrel",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "kong",
+      "name": "Kong",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://konghq.com",
+      "cpe": "cpe:2.3:a:konghq:kong:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "via",
+          "pattern": "^kong/([\\d\\.]+)(?:.+)?$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "litespeed",
+      "name": "LiteSpeed",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://litespeedtech.com",
+      "cpe": "cpe:2.3:a:litespeedtech:litespeed_web_server:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^LiteSpeed$",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Turbo-Charged-By",
+          "pattern": "^LiteSpeed$",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "LiteSpeed",
+          "weight": 0.55
+        },
+        {
+          "type": "BODY",
+          "pattern": "Proudly powered by litespeed web server",
+          "weight": 0.3
+        },
+        {
+          "type": "BODY",
+          "pattern": "www\\.litespeedtech\\.com/error\\-page",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "litespeed-cache",
+      "name": "LiteSpeed Cache",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://www.litespeedtech.com/products/cache-plugins/wordpress-acceleration",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-litespeed-cache",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "x-turbo-charged-by",
+          "pattern": "LiteSpeed",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "llamalink-cloud-server",
+      "name": "LlamaLink Cloud Server",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://llamalink.net",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Serverversion",
+          "pattern": "^LlamaLink",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "matori-net",
+      "name": "MATORI.NET",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://matori.net",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "MATORI.NET",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "microsoft-httpapi",
+      "name": "Microsoft HTTPAPI",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://learn.microsoft.com/en-us/windows/win32/http/http-api-start-page",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Microsoft-HTTPAPI(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "miniserv",
+      "name": "MiniServ",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://github.com/webmin/webmin/blob/master/miniserv.pl",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "MiniServ/([\\d\\.]+)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "mochiweb",
+      "name": "MochiWeb",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://github.com/mochi/mochiweb",
+      "cpe": "cpe:2.3:a:mochiweb_project:mochiweb:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "MochiWeb(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "mongrel",
+      "name": "Mongrel",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Ruby"
+      ],
+      "website": "https://mongrel2.org",
+      "cpe": "cpe:2.3:a:zed_shaw:mongrel:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Mongrel",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "monkey-http-server",
+      "name": "Monkey HTTP Server",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://monkey-project.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Monkey/?([\\d.]+)?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "nginx",
+      "name": "Nginx",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://nginx.org/en",
+      "cpe": "cpe:2.3:a:f5:nginx:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "nginx(?:/([\\d.]+))?",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Fastcgi-Cache",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "nitropack",
+      "name": "NitroPack",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://nitropack.io/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "NitroPack",
+          "note": "meta:generator",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "openbsd-httpd",
+      "name": "OpenBSD httpd",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://man.openbsd.org/httpd.8",
+      "cpe": "cpe:2.3:a:openbsd:openbsd:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^OpenBSD httpd",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "opengse",
+      "name": "OpenGSE",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Java/JVM"
+      ],
+      "website": "https://code.google.com/p/opengse",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "GSE",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "openresty",
+      "name": "OpenResty",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://openresty.org",
+      "cpe": "cpe:2.3:a:openresty:openresty:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "openresty(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "oracle-application-server",
+      "name": "Oracle Application Server",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Java/JVM"
+      ],
+      "website": "https://www.oracle.com/technetwork/middleware/ias/overview/index.html",
+      "cpe": "cpe:2.3:a:oracle:application_server:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Oracle[- ]Application[- ]Server(?: Containers for J2EE)?(?:[- ](\\d[\\da-z./]+))?",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Oracle-Application-Server-([\\d.]+.*)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "manual-svr-salvage",
+        "unknown"
+      ]
+    },
+    {
+      "id": "oracle-http-server",
+      "name": "Oracle HTTP Server",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://oracle.com",
+      "cpe": "cpe:2.3:a:oracle:http_server:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Oracle-HTTP-Server(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "oracle-web-cache",
+      "name": "Oracle Web Cache",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://oracle.com",
+      "cpe": "cpe:2.3:a:oracle:web_cache:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Oracle(?:AS)?[- ]Web[- ]Cache(?:[- /]([\\da-z./]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "orion-application-server",
+      "name": "Orion Application Server",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Java/JVM"
+      ],
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Orion/([\\d.]+)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "manual-svr-salvage",
+        "unknown"
+      ]
+    },
+    {
+      "id": "outlook-web-access",
+      "name": "Outlook Web Access",
+      "category": "SERVER",
+      "impliesLanguage": [
+        ".NET"
+      ],
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-OWA-Version",
+          "pattern": "([\\d.]+)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "manual-svr-salvage",
+        "unknown"
+      ]
+    },
+    {
+      "id": "phusion-passenger",
+      "name": "Phusion Passenger",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://phusionpassenger.com",
+      "cpe": "cpe:2.3:a:phusionpassenger:phusion_passenger:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Phusion Passenger ([\\d.]+)",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "Phusion Passenger(?:\\(R\\))? ?([\\d.]+)?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "python-websockify",
+      "name": "Python (Websockify)",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Python"
+      ],
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "WebSockify Python/([\\d.]+)",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "manual-svr-salvage",
+        "unknown"
+      ]
+    },
+    {
+      "id": "rx-web-server",
+      "name": "RX Web Server",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://developers.rokitax.co.uk/projects/rxweb",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "RX-WEB",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "rackcache",
+      "name": "RackCache",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Ruby"
+      ],
+      "website": "https://github.com/rtomayko/rack-cache",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Rack-Cache",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "redis-object-cache",
+      "name": "Redis Object Cache",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://wprediscache.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "<!--\\s+Performance optimized by Redis Object Cache",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "replicache",
+      "name": "Replicache",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://replicache.dev/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-replicache-requestid",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "resin",
+      "name": "Resin",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Java/JVM"
+      ],
+      "website": "https://caucho.com",
+      "cpe": "cpe:2.3:a:caucho:resin:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^Resin(?:/(\\S*))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "roadrunner",
+      "name": "RoadRunner",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://roadrunner.dev",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "RoadRunner",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "simplehttp",
+      "name": "SimpleHTTP",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://example.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "SimpleHTTP(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "speedycache",
+      "name": "SpeedyCache",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://speedycache.com",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-speedycache-source",
+          "pattern": ".*",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "starlet",
+      "name": "Starlet",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Perl"
+      ],
+      "website": "https://metacpan.org/pod/Starlet",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^Plack::Handler::Starlet",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "tengine",
+      "name": "Tengine",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://tengine.taobao.org",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Tengine",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "tornadoserver",
+      "name": "TornadoServer",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://tornadoweb.org",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "TornadoServer(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "twistedweb",
+      "name": "TwistedWeb",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://twistedmatrix.com/trac/wiki/TwistedWeb",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "TwistedWeb(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "uvicorn",
+      "name": "Uvicorn",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Python"
+      ],
+      "website": "https://www.uvicorn.org",
+      "cpe": "cpe:2.3:a:encode:uvicorn:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "uvicorn",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "varnish",
+      "name": "Varnish",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://www.varnish-cache.org",
+      "cpe": "cpe:2.3:a:varnish-software:varnish_cache:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Via",
+          "pattern": "varnish(?: \\(Varnish/([\\d.]+)\\))?",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Varnish",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Varnish-Action",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Varnish-Age",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Varnish-Cache",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Varnish-Hostname",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "BODY",
+          "pattern": "Request rejected by xVarnish\\-WAF",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "vegur-proxy",
+      "name": "Vegur Proxy",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://github.com/heroku/vegur",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Via",
+          "pattern": "([\\d.]+) vegur",
+          "weight": 0.5
+        }
+      ],
+      "sources": [
+        "manual-svr-salvage",
+        "unknown"
+      ]
+    },
+    {
+      "id": "w3-total-cache",
+      "name": "W3 Total Cache",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://www.w3-edge.com/wordpress-plugins/w3-total-cache",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "W3 Total Cache(?:/([\\d.]+))?",
+          "weight": 0.6
+        },
+        {
+          "type": "BODY",
+          "pattern": "<!--[^>]+W3 Total Cache",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "webrick",
+      "name": "WEBrick",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://docs.ruby-lang.org/en/2.4.0/WEBrick.html",
+      "cpe": "cpe:2.3:a:ruby-lang:webrick:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^WEBrick/([\\d\\.]+)",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "wp-rocket",
+      "name": "WP Rocket",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://wp-rocket.me",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "WP Rocket(?:/([\\d.]+))?",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Rocket-Nginx-Bypass",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "BODY",
+          "pattern": "<!--[^>]+WP Rocket",
+          "weight": 0.35
+        },
+        {
+          "type": "BODY",
+          "pattern": "^WP Rocket ([\\d.]+)",
+          "note": "meta:generator",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "wpcacheon",
+      "name": "WPCacheOn",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://wpcacheon.io",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "x-powered-by",
+          "pattern": "^Optimized by WPCacheOn",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "warp",
+      "name": "Warp",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://www.stackage.org/package/warp",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^Warp/(\\d+(?:\\.\\d+)+)?$",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "websphere",
+      "name": "WebSphere",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://www.ibm.com/products/websphere-application-server",
+      "cpe": "cpe:2.3:a:ibm:websphere_application_server:-:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "COOKIE",
+          "name": "(?i)ltpatoken",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "weblogic-server",
+      "name": "Weblogic Server",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://www.oracle.com/java/weblogic",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^WebLogic\\sServer\\s([\\d\\.]+)?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "winstone-servlet-container",
+      "name": "Winstone Servlet Container",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://winstone.sourceforge.net",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Winstone Servlet (?:Container|Engine) v?([\\d.]+)?",
+          "weight": 0.6
+        },
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "Winstone(?:\\/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "wordpress-super-cache",
+      "name": "WordPress Super Cache",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://z9.io/wp-super-cache/",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "WP-Super-Cache",
+          "pattern": ".*",
+          "weight": 0.6
+        },
+        {
+          "type": "BODY",
+          "pattern": "<!--[^>]+WP-Super-Cache",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "xampp",
+      "name": "XAMPP",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "PHP",
+        "Perl"
+      ],
+      "website": "https://www.apachefriends.org/en/xampp.html",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "<title>XAMPP(?: Version ([\\d\\.]+))?</title>",
+          "weight": 0.35
+        },
+        {
+          "type": "BODY",
+          "pattern": "Kai Oswald Seidler",
+          "note": "meta:author",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "xitami",
+      "name": "Xitami",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://xitami.com",
+      "cpe": "cpe:2.3:a:xitami:xitami:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Xitami(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "yaws",
+      "name": "Yaws",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://github.com/erlyaws/yaws",
+      "cpe": "cpe:2.3:a:yaws:yaws:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "Yaws(?: ([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "zend",
+      "name": "Zend",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://zend.com",
+      "cpe": "cpe:2.3:a:zend:zend_server:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "Zend(?:Server)?(?:[\\s/]?([0-9.]+))?",
+          "weight": 0.6
+        },
+        {
+          "type": "COOKIE",
+          "name": "ZENDSERVERSESSID",
+          "pattern": ".*",
+          "weight": 0.4
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "zope",
+      "name": "Zope",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Python"
+      ],
+      "website": "https://zope.org",
+      "cpe": "cpe:2.3:a:zope:zope:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "^Zope/",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "ecstatic-node-js-static-server-deprecated",
+      "name": "ecstatic (Node.js static server, deprecated)",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Node.js"
+      ],
+      "evidence": [
+        {
+          "type": "BODY",
+          "pattern": "ecstatic-([\\d.-]+)",
+          "weight": 0.35
+        }
+      ],
+      "sources": [
+        "manual-svr-salvage",
+        "unknown"
+      ]
+    },
+    {
+      "id": "gunicorn",
+      "name": "gunicorn",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Python"
+      ],
+      "website": "https://gunicorn.org",
+      "cpe": "cpe:2.3:a:gunicorn:gunicorn:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "gunicorn(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "libwww-perl-daemon",
+      "name": "libwww-perl-daemon",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "Perl"
+      ],
+      "website": "https://metacpan.org/pod/HTTP::Daemon",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "libwww-perl-daemon(?:/([\\d\\.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "lighttpd",
+      "name": "lighttpd",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://www.lighttpd.net",
+      "cpe": "cpe:2.3:a:lighttpd:lighttpd:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "(?:L|l)ight(?:y)?(?:tpd)?(?:/([\\d\\.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "mini-httpd",
+      "name": "mini_httpd",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://acme.com/software/mini_httpd",
+      "cpe": "cpe:2.3:a:acme:mini_httpd:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "mini_httpd(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "nghttpx-http-2-proxy",
+      "name": "nghttpx - HTTP/2 proxy",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://nghttp2.org",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "nghttpx nghttp2/?([\\d.]+)?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "thttpd",
+      "name": "thttpd",
+      "category": "SERVER",
+      "impliesLanguage": [],
+      "website": "https://acme.com/software/thttpd",
+      "cpe": "cpe:2.3:a:acme:thttpd:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "Server",
+          "pattern": "\\bthttpd(?:/([\\d.]+))?",
+          "weight": 0.6
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "wpcache",
+      "name": "wpCache",
+      "category": "SERVER",
+      "impliesLanguage": [
+        "PHP"
+      ],
+      "website": "https://wpcache.co",
+      "cpe": "",
+      "evidence": [
+        {
+          "type": "HEADER",
+          "name": "X-Powered-By",
+          "pattern": "wpCache(?:/([\\d.]+))?",
+          "weight": 0.6
+        },
+        {
+          "type": "BODY",
+          "pattern": "<!--[^>]+wpCache",
+          "weight": 0.35
+        },
+        {
+          "type": "BODY",
+          "pattern": "wpCache",
+          "note": "meta:generator",
+          "weight": 0.3
+        },
+        {
+          "type": "BODY",
+          "pattern": "wpCache",
+          "note": "meta:keywords",
+          "weight": 0.3
+        }
+      ],
+      "sources": [
+        "unknown"
+      ]
+    }
+  ]
+}
