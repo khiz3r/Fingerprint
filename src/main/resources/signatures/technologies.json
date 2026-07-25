@@ -506,25 +506,6 @@
       ]
     },
     {
-      "id": "deta",
-      "name": "Deta",
-      "category": "CLOUD_PLATFORM",
-      "impliesLanguage": [],
-      "website": "https://deta.sh",
-      "cpe": "",
-      "evidence": [
-        {
-          "type": "HEADER",
-          "name": "Server",
-          "pattern": "^Deta$",
-          "weight": 0.6
-        }
-      ],
-      "sources": [
-        "unknown"
-      ]
-    },
-    {
       "id": "elementor-cloud",
       "name": "Elementor Cloud",
       "category": "CLOUD_PLATFORM",
@@ -1693,26 +1674,6 @@
       ]
     },
     {
-      "id": "apache-cocoon",
-      "name": "Apache Cocoon",
-      "category": "FRAMEWORK",
-      "impliesLanguage": [
-        "Java/JVM"
-      ],
-      "evidence": [
-        {
-          "type": "HEADER",
-          "name": "X-Cocoon-Version",
-          "pattern": "([\\d.]+)",
-          "weight": 0.6
-        }
-      ],
-      "sources": [
-        "manual-svr-salvage",
-        "unknown"
-      ]
-    },
-    {
       "id": "aseqbase",
       "name": "Aseqbase",
       "category": "FRAMEWORK",
@@ -1805,30 +1766,6 @@
       ]
     },
     {
-      "id": "bonfire",
-      "name": "Bonfire",
-      "category": "FRAMEWORK",
-      "impliesLanguage": [],
-      "website": "https://cibonfire.com",
-      "cpe": "",
-      "evidence": [
-        {
-          "type": "COOKIE",
-          "name": "bf_session",
-          "pattern": ".*",
-          "weight": 0.4
-        },
-        {
-          "type": "BODY",
-          "pattern": "Powered by <a[^>]+href=\"https?://(?:www\\.)?cibonfire\\.com[^>]*>Bonfire v([^<]+)",
-          "weight": 0.35
-        }
-      ],
-      "sources": [
-        "unknown"
-      ]
-    },
-    {
       "id": "bubble",
       "name": "Bubble",
       "category": "FRAMEWORK",
@@ -1903,33 +1840,6 @@
           "name": "X-Powered-By",
           "pattern": "Catberry",
           "weight": 0.6
-        }
-      ],
-      "sources": [
-        "unknown"
-      ]
-    },
-    {
-      "id": "chicago-boss",
-      "name": "Chicago Boss",
-      "category": "FRAMEWORK",
-      "impliesLanguage": [
-        "Erlang"
-      ],
-      "website": "http://chicagoboss.org/",
-      "cpe": "",
-      "evidence": [
-        {
-          "type": "COOKIE",
-          "name": "_boss_session",
-          "pattern": ".*",
-          "weight": 0.4
-        },
-        {
-          "type": "COOKIE",
-          "name": "book_like_a_boss_session",
-          "pattern": ".*",
-          "weight": 0.4
         }
       ],
       "sources": [
@@ -2071,25 +1981,6 @@
         {
           "type": "COOKIE",
           "name": "connect\\.sid",
-          "pattern": ".*",
-          "weight": 0.4
-        }
-      ],
-      "sources": [
-        "unknown"
-      ]
-    },
-    {
-      "id": "farcry",
-      "name": "FarCry",
-      "category": "FRAMEWORK",
-      "impliesLanguage": [],
-      "website": "https://www.farcrycore.org",
-      "cpe": "",
-      "evidence": [
-        {
-          "type": "COOKIE",
-          "name": "FARCRYDEVICETYPE",
           "pattern": ".*",
           "weight": 0.4
         }
@@ -2404,59 +2295,6 @@
           "name": "X-Powered-By",
           "pattern": "^koa$",
           "weight": 0.6
-        }
-      ],
-      "sources": [
-        "unknown"
-      ]
-    },
-    {
-      "id": "koala-framework",
-      "name": "Koala Framework",
-      "category": "FRAMEWORK",
-      "impliesLanguage": [
-        "PHP"
-      ],
-      "website": "https://koala-framework.org",
-      "cpe": "cpe:2.3:a:koala-framework:koala_framework:*:*:*:*:*:*:*:*",
-      "evidence": [
-        {
-          "type": "BODY",
-          "pattern": "<!--[^>]+This website is powered by Koala Web Framework CMS",
-          "weight": 0.35
-        },
-        {
-          "type": "BODY",
-          "pattern": "^Koala Web Framework CMS",
-          "note": "meta:generator",
-          "weight": 0.3
-        }
-      ],
-      "sources": [
-        "unknown"
-      ]
-    },
-    {
-      "id": "kohana",
-      "name": "Kohana",
-      "category": "FRAMEWORK",
-      "impliesLanguage": [
-        "PHP"
-      ],
-      "website": "https://kohanaframework.org",
-      "cpe": "cpe:2.3:a:kohanaframework:kohana:*:*:*:*:*:*:*:*",
-      "evidence": [
-        {
-          "type": "HEADER",
-          "name": "X-Powered-By",
-          "pattern": "Kohana Framework ([\\d.]+)",
-          "weight": 0.6
-        },
-        {
-          "type": "COOKIE",
-          "name": "kohanasession",
-          "pattern": ".*",
-          "weight": 0.4
         }
       ],
       "sources": [
@@ -3653,56 +3491,6 @@
       ]
     },
     {
-      "id": "mod-rack",
-      "name": "mod_rack",
-      "category": "FRAMEWORK",
-      "impliesLanguage": [],
-      "website": "https://phusionpassenger.com",
-      "cpe": "",
-      "evidence": [
-        {
-          "type": "HEADER",
-          "name": "Server",
-          "pattern": "mod_rack(?:/([\\d.]+))?",
-          "weight": 0.6
-        },
-        {
-          "type": "HEADER",
-          "name": "X-Powered-By",
-          "pattern": "mod_rack(?:/([\\d.]+))?",
-          "weight": 0.6
-        }
-      ],
-      "sources": [
-        "unknown"
-      ]
-    },
-    {
-      "id": "mod-rails",
-      "name": "mod_rails",
-      "category": "FRAMEWORK",
-      "impliesLanguage": [],
-      "website": "https://phusionpassenger.com",
-      "cpe": "",
-      "evidence": [
-        {
-          "type": "HEADER",
-          "name": "Server",
-          "pattern": "mod_rails(?:/([\\d.]+))?",
-          "weight": 0.6
-        },
-        {
-          "type": "HEADER",
-          "name": "X-Powered-By",
-          "pattern": "mod_rails(?:/([\\d.]+))?",
-          "weight": 0.6
-        }
-      ],
-      "sources": [
-        "unknown"
-      ]
-    },
-    {
       "id": "mod-ssl",
       "name": "mod_ssl",
       "category": "FRAMEWORK",
@@ -3783,44 +3571,6 @@
           "type": "HEADER",
           "name": "X-Powered-By",
           "pattern": "^total\\.js",
-          "weight": 0.6
-        }
-      ],
-      "sources": [
-        "unknown"
-      ]
-    },
-    {
-      "id": "asciidoc",
-      "name": "AsciiDoc",
-      "category": "LANGUAGE",
-      "impliesLanguage": [],
-      "website": "https://www.methods.co.nz/asciidoc",
-      "cpe": "",
-      "evidence": [
-        {
-          "type": "BODY",
-          "pattern": "^AsciiDoc ([\\d.]+)",
-          "note": "meta:generator",
-          "weight": 0.3
-        }
-      ],
-      "sources": [
-        "unknown"
-      ]
-    },
-    {
-      "id": "c",
-      "name": "C",
-      "category": "LANGUAGE",
-      "impliesLanguage": [],
-      "website": "https://www.open-std.org/jtc1/sc22/wg14/",
-      "cpe": "",
-      "evidence": [
-        {
-          "type": "HEADER",
-          "name": "X-Powered-By",
-          "pattern": "^C$",
           "weight": 0.6
         }
       ],
@@ -4203,24 +3953,6 @@
       ]
     },
     {
-      "id": "aol-web-server",
-      "name": "AOL web Server",
-      "category": "SERVER",
-      "impliesLanguage": [],
-      "evidence": [
-        {
-          "type": "HEADER",
-          "name": "Server",
-          "pattern": "AOLserver/([\\d.]+)",
-          "weight": 0.6
-        }
-      ],
-      "sources": [
-        "manual-svr-salvage",
-        "unknown"
-      ]
-    },
-    {
       "id": "aolserver",
       "name": "AOLserver",
       "category": "SERVER",
@@ -4589,24 +4321,6 @@
         }
       ],
       "sources": [
-        "unknown"
-      ]
-    },
-    {
-      "id": "cherokee-web-server",
-      "name": "Cherokee Web Server",
-      "category": "SERVER",
-      "impliesLanguage": [],
-      "evidence": [
-        {
-          "type": "HEADER",
-          "name": "Server",
-          "pattern": "Cherokee/(\\d+[\\d.b]+)(\\s+\\([a-zA-Z]+\\))?",
-          "weight": 0.6
-        }
-      ],
-      "sources": [
-        "manual-svr-salvage",
         "unknown"
       ]
     },
@@ -5249,25 +4963,6 @@
       ]
     },
     {
-      "id": "indy",
-      "name": "Indy",
-      "category": "SERVER",
-      "impliesLanguage": [],
-      "website": "https://indyproject.org",
-      "cpe": "",
-      "evidence": [
-        {
-          "type": "HEADER",
-          "name": "Server",
-          "pattern": "Indy(?:/([\\d.]+))?",
-          "weight": 0.6
-        }
-      ],
-      "sources": [
-        "unknown"
-      ]
-    },
-    {
       "id": "intel-active-management-technology",
       "name": "Intel Active Management Technology",
       "category": "SERVER",
@@ -5598,27 +5293,6 @@
       ]
     },
     {
-      "id": "mongrel",
-      "name": "Mongrel",
-      "category": "SERVER",
-      "impliesLanguage": [
-        "Ruby"
-      ],
-      "website": "https://mongrel2.org",
-      "cpe": "cpe:2.3:a:zed_shaw:mongrel:*:*:*:*:*:*:*:*",
-      "evidence": [
-        {
-          "type": "HEADER",
-          "name": "Server",
-          "pattern": "Mongrel",
-          "weight": 0.6
-        }
-      ],
-      "sources": [
-        "unknown"
-      ]
-    },
-    {
       "id": "monkey-http-server",
       "name": "Monkey HTTP Server",
       "category": "SERVER",
@@ -5807,26 +5481,6 @@
       ]
     },
     {
-      "id": "orion-application-server",
-      "name": "Orion Application Server",
-      "category": "SERVER",
-      "impliesLanguage": [
-        "Java/JVM"
-      ],
-      "evidence": [
-        {
-          "type": "HEADER",
-          "name": "Server",
-          "pattern": "Orion/([\\d.]+)",
-          "weight": 0.6
-        }
-      ],
-      "sources": [
-        "manual-svr-salvage",
-        "unknown"
-      ]
-    },
-    {
       "id": "outlook-web-access",
       "name": "Outlook Web Access",
       "category": "SERVER",
@@ -5902,27 +5556,6 @@
           "type": "HEADER",
           "name": "X-Powered-By",
           "pattern": "RX-WEB",
-          "weight": 0.6
-        }
-      ],
-      "sources": [
-        "unknown"
-      ]
-    },
-    {
-      "id": "rackcache",
-      "name": "RackCache",
-      "category": "SERVER",
-      "impliesLanguage": [
-        "Ruby"
-      ],
-      "website": "https://github.com/rtomayko/rack-cache",
-      "cpe": "",
-      "evidence": [
-        {
-          "type": "HEADER",
-          "name": "X-Rack-Cache",
-          "pattern": ".*",
           "weight": 0.6
         }
       ],
@@ -6451,25 +6084,6 @@
       ]
     },
     {
-      "id": "xitami",
-      "name": "Xitami",
-      "category": "SERVER",
-      "impliesLanguage": [],
-      "website": "https://xitami.com",
-      "cpe": "cpe:2.3:a:xitami:xitami:*:*:*:*:*:*:*:*",
-      "evidence": [
-        {
-          "type": "HEADER",
-          "name": "Server",
-          "pattern": "Xitami(?:/([\\d.]+))?",
-          "weight": 0.6
-        }
-      ],
-      "sources": [
-        "unknown"
-      ]
-    },
-    {
       "id": "yaws",
       "name": "Yaws",
       "category": "SERVER",
@@ -6575,27 +6189,6 @@
       ]
     },
     {
-      "id": "libwww-perl-daemon",
-      "name": "libwww-perl-daemon",
-      "category": "SERVER",
-      "impliesLanguage": [
-        "Perl"
-      ],
-      "website": "https://metacpan.org/pod/HTTP::Daemon",
-      "cpe": "",
-      "evidence": [
-        {
-          "type": "HEADER",
-          "name": "Server",
-          "pattern": "libwww-perl-daemon(?:/([\\d\\.]+))?",
-          "weight": 0.6
-        }
-      ],
-      "sources": [
-        "unknown"
-      ]
-    },
-    {
       "id": "lighttpd",
       "name": "lighttpd",
       "category": "SERVER",
@@ -6665,44 +6258,6 @@
           "name": "Server",
           "pattern": "\\bthttpd(?:/([\\d.]+))?",
           "weight": 0.6
-        }
-      ],
-      "sources": [
-        "unknown"
-      ]
-    },
-    {
-      "id": "wpcache",
-      "name": "wpCache",
-      "category": "SERVER",
-      "impliesLanguage": [
-        "PHP"
-      ],
-      "website": "https://wpcache.co",
-      "cpe": "",
-      "evidence": [
-        {
-          "type": "HEADER",
-          "name": "X-Powered-By",
-          "pattern": "wpCache(?:/([\\d.]+))?",
-          "weight": 0.6
-        },
-        {
-          "type": "BODY",
-          "pattern": "<!--[^>]+wpCache",
-          "weight": 0.35
-        },
-        {
-          "type": "BODY",
-          "pattern": "wpCache",
-          "note": "meta:generator",
-          "weight": 0.3
-        },
-        {
-          "type": "BODY",
-          "pattern": "wpCache",
-          "note": "meta:keywords",
-          "weight": 0.3
         }
       ],
       "sources": [

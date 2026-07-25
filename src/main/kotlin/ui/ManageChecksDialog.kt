@@ -36,7 +36,7 @@ object ManageChecksDialog {
      * encounters on the overwhelming majority of modern production targets -- the 294-entry
      * full ruleset includes a long tail of niche, legacy, and region-specific technologies
      * that generate a lot of matching work for very little practical signal on typical
-     * engagements. Enabling only these ~60 gives a clean default without requiring manual
+     * engagements. Enabling only these ~90 gives a clean default without requiring manual
      * per-technology toggles.
      *
      * Manually curated: widely-deployed by market share (nginx/Apache/IIS/Cloudflare/AWS),
@@ -69,6 +69,16 @@ object ManageChecksDialog {
         "websphere",
         "weblogic-server",
         "jboss-application-server",
+        "amazon-ec2",
+        "amazon-elb",
+        "amazon-alb",
+        "f5-bigip",
+        "kong",
+        "application-request-routing",
+        "w3-total-cache",
+        "wp-rocket",
+        "wordpress-super-cache",
+        "redis-object-cache",
         // Frameworks
         "express",
         "django",
@@ -97,6 +107,14 @@ object ManageChecksDialog {
         "ktor",
         "micronaut",
         "quarkus",
+        "java-servlet",
+        "javaserver-pages",
+        "javaserver-faces",
+        "mod-wsgi",
+        "mod-jk",
+        "mod-perl",
+        "thinkphp",
+        "livewire",
         // Languages
         "php",
         "python",
@@ -120,7 +138,15 @@ object ManageChecksDialog {
         "render",
         "railway",
         "netlify",
-        "github-pages"
+        "github-pages",
+        "wp-engine",
+        "kinsta",
+        "pantheon",
+        "siteground",
+        "cloudways",
+        "hetzner",
+        "ovhcloud",
+        "akamai-connected-cloud"
     )
 
     fun show(owner: Window?, technologies: List<Technology>, toggleStore: TechToggleStore) {

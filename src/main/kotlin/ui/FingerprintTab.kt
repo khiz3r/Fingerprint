@@ -2,6 +2,7 @@ package ui
 
 import burp.api.montoya.MontoyaApi
 import engine.DetectionStore
+import engine.SettingsStore
 import engine.TechToggleStore
 import model.Technology
 import java.awt.BasicStroke
@@ -21,11 +22,14 @@ import javax.swing.JLabel
 import javax.swing.JOptionPane
 import javax.swing.JPanel
 import javax.swing.JScrollPane
+import javax.swing.JSpinner
 import javax.swing.JSplitPane
 import javax.swing.JTextField
 import javax.swing.JTree
+import javax.swing.SpinnerNumberModel
 import javax.swing.SwingConstants
 import javax.swing.SwingUtilities
+import javax.swing.event.ChangeListener
 import javax.swing.event.DocumentEvent
 import javax.swing.event.DocumentListener
 import javax.swing.event.TreeSelectionListener
@@ -38,6 +42,7 @@ class FingerprintTab(
     private val detectionStore: DetectionStore,
     private val technologies: List<Technology>,
     private val techToggleStore: TechToggleStore,
+    private val settingsStore: SettingsStore,
     private val onClearResults: () -> Unit
 ) {
 
@@ -149,11 +154,44 @@ class FingerprintTab(
             ManageChecksDialog.show(owner, technologies, techToggleStore)
         }
 
-        // Left section: Clear + Manage checks + Filter host search field
+        // How many distinct-URL requests must match a technology before it flips from
+        // TENTATIVE to CONFIRMED for a host (was a hardcoded constant in DetectionStore;
+        // now a live, persisted preference -- see SettingsStore). Bounds come from
+        // SettingsStore itself so this control can never propose a value the store would
+        // just clamp anyway.
+        val thresholdSpinnerModel = SpinnerNumberModel(
+            settingsStore.confirmedThreshold,
+            SettingsStore.MIN_THRESHOLD,
+            SettingsStore.MAX_THRESHOLD,
+            1
+        )
+        val thresholdSpinner = JSpinner(thresholdSpinnerModel)
+        thresholdSpinner.toolTipText = "Number of distinct requests required before a technology is marked Confirmed and stops being scanned for on that host"
+        // Keep the spinner's text field narrow (default is quite wide for a 1-2 digit
+        // number) so it doesn't crowd the rest of the toolbar.
+        (thresholdSpinner.editor as? JSpinner.DefaultEditor)?.textField?.columns = 3
+        thresholdSpinner.addChangeListener(ChangeListener {
+            settingsStore.setConfirmedThreshold(thresholdSpinnerModel.number.toInt())
+        })
+        // If something else changes the threshold (currently nothing does, but this
+        // keeps the spinner honest if that ever changes) or on load, reflect the store's
+        // clamped value rather than whatever was last typed.
+        settingsStore.addChangeListener {
+            SwingUtilities.invokeLater {
+                if (thresholdSpinnerModel.number.toInt() != settingsStore.confirmedThreshold) {
+                    thresholdSpinnerModel.value = settingsStore.confirmedThreshold
+                }
+            }
+        }
+
+        // Left section: Clear + Manage checks + Confirm-after spinner + Filter host search field
         val leftGroup = JPanel(FlowLayout(FlowLayout.LEFT, 4, 0))
         leftGroup.isOpaque = false
         leftGroup.add(clearButton)
         leftGroup.add(manageChecksButton)
+        leftGroup.add(JLabel("Confirm after:"))
+        leftGroup.add(thresholdSpinner)
+        leftGroup.add(JLabel("requests"))
         leftGroup.add(JLabel("Filter hosts:"))
         leftGroup.add(filterField)
 

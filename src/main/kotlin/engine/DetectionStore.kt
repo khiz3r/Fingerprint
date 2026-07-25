@@ -10,13 +10,10 @@ import model.EvidenceType
 import model.Technology
 import java.util.concurrent.ConcurrentHashMap
 
-/** Number of distinct-URL detections required to flip a technology to CONFIRMED. */
-const val CONFIRMED_THRESHOLD = 5
-
 /**
  * Hard ceiling on how many Detections (i.e. full request/response pairs) the store will
- * hold in memory across ALL hosts and technologies combined. CONFIRMED_THRESHOLD only
- * bounds one (host, techId) pair -- with 294 shipped technologies and no bound on host
+ * hold in memory across ALL hosts and technologies combined. settingsStore.confirmedThreshold
+ * only bounds one (host, techId) pair -- with 294 shipped technologies and no bound on host
  * count, that pair-level cap alone does not bound total memory use on a large scope. This
  * is a backstop: once the global count exceeds this, the oldest retained detections are
  * evicted first (see insertionOrder / enforceGlobalCap()), regardless of which host or
@@ -25,19 +22,21 @@ const val CONFIRMED_THRESHOLD = 5
 const val MAX_TOTAL_DETECTIONS = 5_000
 
 /**
- * One (host, technology) pair's accumulated state. Holds at most CONFIRMED_THRESHOLD
- * Detections — once state flips to CONFIRMED, the caller (Extension.kt's dispatch loop)
- * stops calling Matcher for this pair entirely, so that count is a natural ceiling, not a
- * truncation of a longer list.
+ * One (host, technology) pair's accumulated state. Holds at most
+ * settingsStore.confirmedThreshold Detections — once state flips to CONFIRMED, the caller
+ * (Extension.kt's dispatch loop) stops calling Matcher for this pair entirely, so that
+ * count is a natural ceiling, not a truncation of a longer list. The threshold is a live
+ * user preference (see SettingsStore), not a fixed constant, so this ceiling can move up
+ * or down across the lifetime of the entry -- see DetectionStore.reconcileWithThreshold().
  */
 class TechEntry(val technology: Technology) {
     @Volatile
     var state: DetectionState = DetectionState.TENTATIVE
 
-    // CopyOnWriteArrayList: writes are rare (capped at 5 total, ever, per entry) but
-    // reads happen constantly from the Swing EDT while worker threads may still be
-    // writing — this avoids ConcurrentModificationException without a lock on every
-    // UI repaint.
+    // CopyOnWriteArrayList: writes are rare (capped at settingsStore.confirmedThreshold
+    // total, per entry) but reads happen constantly from the Swing EDT while worker
+    // threads may still be writing — this avoids ConcurrentModificationException without
+    // a lock on every UI repaint.
     val detections: MutableList<Detection> = java.util.concurrent.CopyOnWriteArrayList()
 }
 
@@ -46,7 +45,7 @@ class TechEntry(val technology: Technology) {
  * (spec section 7). Thread-safe: HttpHandler callbacks may arrive from multiple
  * Burp worker threads even though we additionally hop onto our own executor.
  */
-class DetectionStore(private val api: MontoyaApi) {
+class DetectionStore(private val api: MontoyaApi, private val settingsStore: SettingsStore) {
 
     // LinkedHashMap preserves "first seen" host order for the UI tree, guarded by the
     // per-host lock objects below rather than a single global lock, so unrelated hosts
@@ -133,7 +132,7 @@ class DetectionStore(private val api: MontoyaApi) {
                 val entry = techMap.getOrPut(detection.techId) { TechEntry(technology) }
 
                 if (entry.state == DetectionState.CONFIRMED) return false
-                if (entry.detections.size >= CONFIRMED_THRESHOLD) return false
+                if (entry.detections.size >= settingsStore.confirmedThreshold) return false
 
                 // Deduplicate by (method, path-without-query) against already-stored
                 // detections. DedupeCache handles this within a single Burp session, but
@@ -169,7 +168,7 @@ class DetectionStore(private val api: MontoyaApi) {
                 val storedDetection = detection.copy(requestResponse = storedRequestResponse)
 
                 entry.detections.add(storedDetection)
-                if (entry.detections.size >= CONFIRMED_THRESHOLD) {
+                if (entry.detections.size >= settingsStore.confirmedThreshold) {
                     entry.state = DetectionState.CONFIRMED
                     justConfirmed = true
                 }
@@ -210,11 +209,11 @@ class DetectionStore(private val api: MontoyaApi) {
                     totalBytesEstimate.addAndGet(-detectionByteSize(victim))
 
                     // A pair that was CONFIRMED can drop back below the threshold once
-                    // an eviction removes one of its 5 detections. That's an intentional
+                    // an eviction removes one of its detections. That's an intentional
                     // trade-off (favors bounded memory over never "un-confirming" a
                     // technology) -- Extension.kt will simply resume matching this pair
                     // on future responses, same as any other TENTATIVE pair.
-                    if (entry.detections.size < CONFIRMED_THRESHOLD) {
+                    if (entry.detections.size < settingsStore.confirmedThreshold) {
                         entry.state = DetectionState.TENTATIVE
                     }
 
@@ -268,6 +267,42 @@ class DetectionStore(private val api: MontoyaApi) {
             }
         } finally {
             globalLock.writeLock().unlock()
+        }
+        notifyListeners()
+    }
+
+    /**
+     * Re-evaluates every entry's CONFIRMED/TENTATIVE state against the current
+     * settingsStore.confirmedThreshold. Wired as a SettingsStore change listener (see
+     * Extension.kt) so moving the "Confirm after" setting takes effect immediately on
+     * already-scanned hosts, not just on future ones -- and called once after
+     * rehydrate() in case the project was last scanned under a different threshold.
+     *
+     * - Raising the threshold drops entries with too few stored detections back to
+     *   TENTATIVE, so Extension.kt resumes calling Matcher for that (host, techId) pair
+     *   on future responses -- same mechanism the eviction path above already uses.
+     * - Lowering the threshold flips already-sufficient entries straight to CONFIRMED
+     *   without waiting for another response to arrive.
+     */
+    fun reconcileWithThreshold() {
+        globalLock.readLock().lock()
+        try {
+            for (host in hostMaps.keys.toList()) {
+                val lock = hostLocks[host] ?: continue
+                synchronized(lock) {
+                    val techMap = hostMaps[host] ?: return@synchronized
+                    for ((techId, entry) in techMap) {
+                        val shouldBeConfirmed = entry.detections.size >= settingsStore.confirmedThreshold
+                        val newState = if (shouldBeConfirmed) DetectionState.CONFIRMED else DetectionState.TENTATIVE
+                        if (entry.state != newState) {
+                            entry.state = newState
+                            persistEntry(host, techId, entry)
+                        }
+                    }
+                }
+            }
+        } finally {
+            globalLock.readLock().unlock()
         }
         notifyListeners()
     }
@@ -406,6 +441,10 @@ class DetectionStore(private val api: MontoyaApi) {
         // In case a previous session (or a lowered MAX_TOTAL_DETECTIONS across an
         // extension update) left more detections persisted than the current cap allows.
         enforceGlobalCap()
+
+        // In case the project was last scanned under a different "Confirm after" value
+        // than the one currently configured -- see reconcileWithThreshold() doc comment.
+        reconcileWithThreshold()
 
         api.logging().logToOutput("Fingerprint: rehydrated ${hostMaps.size} host(s) from persisted project data")
     }

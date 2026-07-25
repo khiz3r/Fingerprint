@@ -10,6 +10,7 @@ import engine.DetectionStore
 import engine.Matcher
 import engine.RulesetLoader
 import engine.ScanFilter
+import engine.SettingsStore
 import engine.TechToggleStore
 import model.Technology
 import ui.FingerprintTab
@@ -26,6 +27,7 @@ class Extension : BurpExtension {
     private lateinit var technologiesById: Map<String, Technology>
     private lateinit var detectionStore: DetectionStore
     private lateinit var techToggleStore: TechToggleStore
+    private lateinit var settingsStore: SettingsStore
     private val dedupeCache = DedupeCache()
     private lateinit var executor: ExecutorService
 
@@ -45,8 +47,14 @@ class Extension : BurpExtension {
         }
         technologiesById = technologies.associateBy { it.id }
 
-        detectionStore = DetectionStore(api)
+        settingsStore = SettingsStore(api)
+
+        detectionStore = DetectionStore(api, settingsStore)
         detectionStore.rehydrate(technologiesById)
+
+        // Live-apply a "Confirm after" change (see FingerprintTab's spinner) to hosts
+        // already scanned in this session/project, not just future ones.
+        settingsStore.addChangeListener { detectionStore.reconcileWithThreshold() }
 
         techToggleStore = TechToggleStore(api)
 
@@ -78,7 +86,7 @@ class Extension : BurpExtension {
             }
         })
 
-        val tab = FingerprintTab(api, detectionStore, technologies, techToggleStore) {
+        val tab = FingerprintTab(api, detectionStore, technologies, techToggleStore, settingsStore) {
             dedupeCache.clear()
         }
         api.userInterface().registerSuiteTab("Fingerprint", tab.component)

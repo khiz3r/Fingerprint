@@ -5,7 +5,7 @@ Passive backend technology fingerprinting for Burp Suite, built on the Montoya A
 ## Features
 
 - **Passive detection** — analyzes traffic already flowing through Proxy/Repeater/Scanner; no extra requests sent.
-- **294 technologies** across **439 evidence rules**, covering:
+- **279 technologies** across **436 evidence rules**, covering:
   - `SERVER` — web servers (nginx, Apache, IIS, etc.)
   - `LANGUAGE` — backend languages/runtimes (PHP, ASP.NET, Node, etc.)
   - `FRAMEWORK` — application frameworks (Laravel, Django, Express, etc.)
