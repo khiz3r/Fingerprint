@@ -147,6 +147,36 @@ class FingerprintTab(
             }
         }
 
+        // Master on/off switch: when off, Extension.dispatch() bails out before doing any
+        // work at all for every HTTP response Burp hands it (see SettingsStore.scanningEnabled
+        // and Extension.kt) -- no scanning, no dedupe/matcher work, nothing. The tab, tree,
+        // and all previously recorded findings are left exactly as they were; only new
+        // detection stops. Colored so the current state reads at a glance without needing
+        // to read the label text.
+        val scanToggleButton = JButton()
+        scanToggleButton.isFocusPainted = false
+        fun refreshScanToggleButton() {
+            if (settingsStore.scanningEnabled) {
+                scanToggleButton.text = "Scanning: ON"
+                scanToggleButton.foreground = Color(0x4CAF50)
+                scanToggleButton.toolTipText = "Click to stop all scanning (existing findings are kept)"
+            } else {
+                scanToggleButton.text = "Scanning: OFF"
+                scanToggleButton.foreground = Color(0xE05555)
+                scanToggleButton.toolTipText = "Click to resume scanning"
+            }
+        }
+        refreshScanToggleButton()
+        scanToggleButton.addActionListener {
+            settingsStore.setScanningEnabled(!settingsStore.scanningEnabled)
+        }
+        // Covers the case where scanningEnabled is ever flipped from somewhere other
+        // than this button -- keeps the label/color honest, same pattern as the
+        // threshold spinner above.
+        settingsStore.addChangeListener {
+            SwingUtilities.invokeLater { refreshScanToggleButton() }
+        }
+
         val manageChecksButton = JButton("Manage checks")
         manageChecksButton.toolTipText = "Enable/disable individual technology checks without editing technologies.json"
         manageChecksButton.addActionListener {
@@ -187,6 +217,10 @@ class FingerprintTab(
         // Left section: Clear + Manage checks + Confirm-after spinner + Filter host search field
         val leftGroup = JPanel(FlowLayout(FlowLayout.LEFT, 4, 0))
         leftGroup.isOpaque = false
+        leftGroup.add(scanToggleButton)
+        leftGroup.add(JSeparator(SwingConstants.VERTICAL).also {
+            it.preferredSize = java.awt.Dimension(1, 20)
+        })
         leftGroup.add(clearButton)
         leftGroup.add(manageChecksButton)
         leftGroup.add(JLabel("Confirm after:"))

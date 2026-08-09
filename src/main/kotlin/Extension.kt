@@ -99,6 +99,15 @@ class Extension : BurpExtension {
     }
 
     private fun dispatch(responseReceived: HttpResponseReceived) {
+        // Master on/off switch (toolbar button in FingerprintTab). Checked first, before
+        // anything else in this method -- including the scope check and dedupe cache --
+        // so flipping scanning off costs a single volatile read per response and does
+        // zero further work: no scope lookup, no executor submission, no matcher calls.
+        // The HTTP handler itself stays registered (Burp has no per-response "detach"),
+        // but functionally nothing happens downstream of this line while it's off. The
+        // tab, its tree, and all previously recorded findings are untouched.
+        if (!settingsStore.scanningEnabled) return
+
         // HttpResponseReceived extends HttpResponse and additionally exposes
         // initiatingRequest(); build the HttpRequestResponse pair Matcher/DetectionStore
         // expect from that.

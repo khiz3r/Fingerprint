@@ -18,6 +18,7 @@ class SettingsStore(private val api: MontoyaApi) {
 
     companion object {
         private const val PREF_KEY_THRESHOLD = "fingerprint.confirmedThreshold"
+        private const val PREF_KEY_SCANNING_ENABLED = "fingerprint.scanningEnabled"
 
         // Lowered from the extension's original hardcoded value of 5 -- fewer
         // corroborating requests needed before a technology is treated as confirmed
@@ -39,6 +40,16 @@ class SettingsStore(private val api: MontoyaApi) {
     var confirmedThreshold: Int = loadFromPrefs()
         private set
 
+    // Master on/off switch. When false, Extension.dispatch() bails out before doing any
+    // work at all for every response received (before the scope check, before the
+    // dedupe cache, before touching a single technology) -- so flipping this off is the
+    // "stop everything, keep the tab and existing findings" control the UI exposes.
+    // Defaults to true (on) so a fresh install/reload behaves exactly as before this
+    // setting existed.
+    @Volatile
+    var scanningEnabled: Boolean = loadEnabledFromPrefs()
+        private set
+
     private val listeners = java.util.concurrent.CopyOnWriteArrayList<() -> Unit>()
 
     fun addChangeListener(listener: () -> Unit) {
@@ -56,6 +67,14 @@ class SettingsStore(private val api: MontoyaApi) {
         if (clamped == confirmedThreshold) return
         confirmedThreshold = clamped
         persist(clamped)
+        listeners.forEach { it() }
+    }
+
+    /** Flips the master scanning switch. No-ops if unchanged, same rationale as above. */
+    fun setScanningEnabled(value: Boolean) {
+        if (value == scanningEnabled) return
+        scanningEnabled = value
+        persistEnabled(value)
         listeners.forEach { it() }
     }
 
@@ -83,6 +102,29 @@ class SettingsStore(private val api: MontoyaApi) {
             api.logging().logToError(
                 "Fingerprint: failed to persist confirmed-threshold preference (${t.message}) — " +
                     "will reset to default next restart"
+            )
+        }
+    }
+
+    private fun loadEnabledFromPrefs(): Boolean {
+        val raw = try {
+            api.persistence().preferences().getBoolean(PREF_KEY_SCANNING_ENABLED)
+        } catch (t: Throwable) {
+            api.logging().logToError(
+                "Fingerprint: failed to read scanning-enabled preference (${t.message}) — defaulting to enabled"
+            )
+            null
+        }
+        return raw ?: true
+    }
+
+    private fun persistEnabled(value: Boolean) {
+        try {
+            api.persistence().preferences().setBoolean(PREF_KEY_SCANNING_ENABLED, value)
+        } catch (t: Throwable) {
+            api.logging().logToError(
+                "Fingerprint: failed to persist scanning-enabled preference (${t.message}) — " +
+                    "will reset to enabled next restart"
             )
         }
     }

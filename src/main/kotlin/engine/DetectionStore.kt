@@ -109,6 +109,30 @@ class DetectionStore(private val api: MontoyaApi, private val settingsStore: Set
         var size = 0L
         size += rr.request()?.toByteArray()?.length()?.toLong() ?: 0L
         size += rr.response()?.toByteArray()?.length()?.toLong() ?: 0L
+        size += detectionMetadataByteSize(detection)
+        return size
+    }
+
+    /**
+     * Best-effort size of the small per-detection metadata persistEntry() writes
+     * alongside the request/response ("tech:$techId:det:$index:*" keys): the evidence
+     * type/name strings and the two match-offset ints. Cheap to compute -- just reading
+     * .length on strings the Detection already holds, no new allocation -- so folding it
+     * into the same running AtomicLong as detectionByteSize() adds no measurable RAM or
+     * CPU overhead over what was already being tracked. Dominant cost is still the
+     * request/response bytes above; this just stops silently dropping the rest.
+     *
+     * Does NOT include the once-per-(host,techId) entry fields (state/name/category
+     * strings) written by the same persistEntry() call -- those are overwritten in place
+     * rather than growing with detection count, and are negligible next to thousands of
+     * detections, so they're left out to keep this tied 1:1 to insert/evict of a single
+     * Detection rather than needing a separate per-entry bucket.
+     */
+    private fun detectionMetadataByteSize(detection: Detection): Long {
+        var size = 0L
+        size += detection.matchedEvidence.type.name.length.toLong()
+        size += (detection.matchedEvidence.name?.length ?: 0).toLong()
+        size += 8L // matchStart + matchEnd, two ints
         return size
     }
 
